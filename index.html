@@ -11,7 +11,6 @@
   <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
   <style>
     :root {
-      /* Palette Solaire & Technologie */
       --solar-amber: #f59e0b;
       --solar-amber-dark: #d97706;
       --solar-gold: #fbbf24;
@@ -37,6 +36,8 @@
 
       --status-ok-bg: #dcfce7;
       --status-ok-fg: #166534;
+      --status-mid-bg: #fef9c3;
+      --status-mid-fg: #854d0e;
       --status-low-bg: #ffedd5;
       --status-low-fg: #9a3412;
       --status-high-bg: #dbeafe;
@@ -49,25 +50,19 @@
 
       --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
       --shadow-md: 0 8px 24px -6px rgba(15, 23, 42, 0.08);
-      --shadow-lg: 0 20px 40px -12px rgba(11, 31, 54, 0.16);
 
       --transition: 200ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
 
     body {
       margin: 0;
       font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       background-color: var(--bg-page);
       color: var(--text-primary);
-      line-height: 1.6;
+      line-height: 1.65;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -97,16 +92,13 @@
       font-weight: 600;
       border-radius: 0 0 8px 0;
     }
-    .skip-link:focus {
-      left: 0;
-    }
+    .skip-link:focus { left: 0; }
 
-    /* Navigation Sticky Mobile-First */
     .navbar {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(11, 31, 54, 0.92);
+      background: rgba(11, 31, 54, 0.94);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid rgba(255, 255, 255, 0.1);
@@ -143,18 +135,8 @@
       box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
     }
 
-    .brand-name {
-      font-weight: 800;
-      font-size: 1.05rem;
-      line-height: 1.1;
-    }
-
-    .brand-sub {
-      display: block;
-      font-size: 0.72rem;
-      color: #93c5fd;
-      font-weight: 500;
-    }
+    .brand-name { font-weight: 800; font-size: 1.05rem; line-height: 1.1; }
+    .brand-sub { display: block; font-size: 0.72rem; color: #93c5fd; font-weight: 500; }
 
     .nav-links {
       display: none;
@@ -164,15 +146,8 @@
       font-weight: 500;
     }
 
-    .nav-links a {
-      color: #cbd5e1;
-      text-decoration: none;
-      transition: color var(--transition);
-    }
-
-    .nav-links a:hover {
-      color: #ffffff;
-    }
+    .nav-links a { color: #cbd5e1; text-decoration: none; transition: color var(--transition); }
+    .nav-links a:hover { color: #ffffff; }
 
     .nav-cta {
       display: inline-flex;
@@ -195,15 +170,10 @@
     }
 
     @media (min-width: 860px) {
-      .nav-links {
-        display: flex;
-      }
-      .nav-inner {
-        padding: 14px 28px;
-      }
+      .nav-links { display: flex; }
+      .nav-inner { padding: 14px 28px; }
     }
 
-    /* Hero Section */
     .hero {
       position: relative;
       overflow: hidden;
@@ -212,13 +182,11 @@
         radial-gradient(circle at 15% 85%, rgba(20, 184, 166, 0.14) 0%, transparent 45%),
         linear-gradient(160deg, var(--navy-950) 0%, var(--navy-900) 55%, var(--navy-800) 100%);
       color: #ffffff;
-      padding: 48px 20px 56px;
+      padding: 52px 20px 64px;
     }
 
     @media (min-width: 860px) {
-      .hero {
-        padding: 68px 28px 76px;
-      }
+      .hero { padding: 72px 28px 84px; }
     }
 
     .hero-grid {
@@ -231,10 +199,7 @@
     }
 
     @media (min-width: 1024px) {
-      .hero-grid {
-        grid-template-columns: 1.25fr 0.75fr;
-        gap: 44px;
-      }
+      .hero-grid { grid-template-columns: 1.25fr 0.75fr; gap: 44px; }
     }
 
     .hero-eyebrow {
@@ -253,8 +218,8 @@
 
     .hero h1 {
       margin: 0 0 16px;
-      font-size: clamp(2rem, 4.2vw, 3.15rem);
-      line-height: 1.12;
+      font-size: clamp(2rem, 4.2vw, 3.1rem);
+      line-height: 1.14;
       font-weight: 800;
       color: #ffffff;
     }
@@ -267,7 +232,7 @@
 
     .hero-lead {
       margin: 0 0 26px;
-      font-size: clamp(1rem, 1.5vw, 1.15rem);
+      font-size: clamp(1rem, 1.45vw, 1.12rem);
       color: #cbd5e1;
       max-width: 660px;
     }
@@ -329,13 +294,8 @@
       color: #94a3b8;
     }
 
-    .hero-proof span {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
+    .hero-proof span { display: inline-flex; align-items: center; gap: 6px; }
 
-    /* Carte Technique Hero (Site actif) */
     .hero-spec-card {
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(255, 255, 255, 0.14);
@@ -354,11 +314,7 @@
       border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     }
 
-    .hero-spec-title {
-      font-weight: 700;
-      font-size: 0.96rem;
-      color: #ffffff;
-    }
+    .hero-spec-title { font-weight: 700; font-size: 0.96rem; color: #ffffff; }
 
     .pill-live {
       font-size: 0.72rem;
@@ -379,12 +335,7 @@
       border-color: rgba(148, 163, 184, 0.4);
     }
 
-    .spec-rows {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      font-size: 0.84rem;
-    }
+    .spec-rows { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-size: 0.84rem; }
 
     .spec-item {
       background: rgba(6, 18, 32, 0.45);
@@ -393,28 +344,11 @@
       padding: 10px 12px;
     }
 
-    .spec-label {
-      display: block;
-      font-size: 0.72rem;
-      color: #94a3b8;
-      margin-bottom: 2px;
-    }
+    .spec-label { display: block; font-size: 0.72rem; color: #94a3b8; margin-bottom: 2px; }
+    .spec-value { font-weight: 600; color: #f8fafc; }
 
-    .spec-value {
-      font-weight: 600;
-      color: #f8fafc;
-    }
-
-    /* Sections Générales */
-    .section {
-      padding: 52px 20px;
-    }
-
-    @media (min-width: 860px) {
-      .section {
-        padding: 68px 28px;
-      }
-    }
+    .section { padding: 60px 20px; }
+    @media (min-width: 860px) { .section { padding: 76px 28px; } }
 
     .section-alt {
       background: var(--bg-subtle);
@@ -422,15 +356,8 @@
       border-bottom: 1px solid var(--border-light);
     }
 
-    .container {
-      max-width: 1320px;
-      margin: 0 auto;
-    }
-
-    .section-head {
-      max-width: 740px;
-      margin-bottom: 34px;
-    }
+    .container { max-width: 1320px; margin: 0 auto; }
+    .section-head { max-width: 780px; margin-bottom: 36px; }
 
     .section-kicker {
       display: inline-block;
@@ -442,25 +369,15 @@
       margin-bottom: 8px;
     }
 
-    .section-title {
-      margin: 0 0 10px;
-      font-size: clamp(1.5rem, 2.8vw, 2.15rem);
-      color: var(--navy-900);
-    }
+    .section-title { margin: 0 0 12px; font-size: clamp(1.5rem, 2.8vw, 2.15rem); color: var(--navy-900); line-height: 1.22; }
+    .section-desc { margin: 0; color: var(--text-secondary); font-size: 1rem; }
 
-    .section-desc {
-      margin: 0;
-      color: var(--text-secondary);
-      font-size: 1rem;
-    }
-
-    /* KPI Strip */
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
       gap: 16px;
-      margin-top: -36px;
-      margin-bottom: 36px;
+      margin-top: -40px;
+      margin-bottom: 32px;
       position: relative;
       z-index: 10;
     }
@@ -474,86 +391,38 @@
       transition: transform var(--transition), border-color var(--transition);
     }
 
-    .kpi-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--solar-amber);
-    }
+    .kpi-card:hover { transform: translateY(-2px); border-color: var(--solar-amber); }
+    .kpi-card.is-restricted { background: #f8fafc; border-color: var(--border-strong); }
+    .kpi-card.is-restricted:hover { border-color: var(--text-muted); }
 
-    .kpi-card.is-restricted {
-      background: #f8fafc;
-      border-color: var(--border-strong);
-    }
-
-    .kpi-card.is-restricted:hover {
-      border-color: var(--text-muted);
-    }
-
-    .kpi-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 6px;
-    }
-
-    .kpi-label {
-      font-size: 0.76rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--text-muted);
-    }
-
-    .kpi-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--solar-amber);
-    }
-
-    .kpi-card.is-restricted .kpi-dot {
-      background: #94a3b8;
-    }
+    .kpi-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .kpi-label { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); }
+    .kpi-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--solar-amber); }
+    .kpi-card.is-restricted .kpi-dot { background: #94a3b8; }
 
     .kpi-val {
       font-family: "Plus Jakarta Sans", sans-serif;
-      font-size: 1.55rem;
+      font-size: 1.5rem;
       font-weight: 800;
       color: var(--navy-900);
       line-height: 1.2;
     }
 
-    .kpi-card.is-restricted .kpi-val {
-      color: var(--text-muted);
-      font-size: 1.25rem;
-    }
+    .kpi-card.is-restricted .kpi-val { color: var(--text-muted); font-size: 1.25rem; }
+    .kpi-sub { margin-top: 5px; font-size: 0.81rem; color: var(--text-secondary); }
 
-    .kpi-sub {
-      margin-top: 4px;
-      font-size: 0.82rem;
-      color: var(--text-secondary);
-    }
-
-    /* Cartes Fonctionnalités & Applications */
-    .cards-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 20px;
-    }
+    .cards-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 22px; }
 
     .feature-card {
       background: var(--bg-card);
       border: 1px solid var(--border-light);
       border-radius: var(--radius-lg);
-      padding: 24px;
+      padding: 26px;
       box-shadow: var(--shadow-sm);
       transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
     }
 
-    .feature-card:hover {
-      transform: translateY(-3px);
-      box-shadow: var(--shadow-md);
-      border-color: var(--border-strong);
-    }
+    .feature-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--border-strong); }
 
     .icon-badge {
       width: 42px;
@@ -566,32 +435,87 @@
       margin-bottom: 14px;
     }
 
-    .feature-card h3 {
-      margin: 0 0 8px;
-      font-size: 1.1rem;
-      color: var(--navy-900);
+    .feature-card h3 { margin: 0 0 8px; font-size: 1.08rem; color: var(--navy-900); }
+    .feature-card p { margin: 0; font-size: 0.92rem; color: var(--text-secondary); }
+    .plain-gloss {
+      display: block;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-light);
+      font-size: 0.84rem;
+      color: var(--navy-800);
     }
 
-    .feature-card p {
-      margin: 0;
-      font-size: 0.92rem;
+    details.protocol-box {
+      margin-top: 26px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 18px 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    details.protocol-box[open] {
+      border-color: var(--blue-600);
+      box-shadow: var(--shadow-md);
+    }
+    details.protocol-box summary {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--navy-900);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    details.protocol-box summary::-webkit-details-marker { display: none; }
+    details.protocol-box summary::after {
+      content: "Afficher les paramètres ↓";
+      font-family: "Inter", sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--blue-600);
+      background: #eff6ff;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    details.protocol-box[open] summary::after {
+      content: "Masquer ↑";
+    }
+    .protocol-grid {
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-light);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      font-size: 0.86rem;
       color: var(--text-secondary);
     }
+    .protocol-item {
+      background: var(--bg-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+    .protocol-item strong {
+      display: block;
+      color: var(--navy-900);
+      margin-bottom: 4px;
+      font-size: 0.88rem;
+    }
 
-    /* Atelier Interactif (Graphiques + Contrôles) */
     .lab-card {
       background: var(--bg-card);
       border: 1px solid var(--border-light);
       border-radius: var(--radius-xl);
-      padding: 20px;
+      padding: 22px;
       box-shadow: var(--shadow-md);
     }
 
-    @media (min-width: 860px) {
-      .lab-card {
-        padding: 28px;
-      }
-    }
+    @media (min-width: 860px) { .lab-card { padding: 30px; } }
 
     .site-bar {
       display: flex;
@@ -599,16 +523,12 @@
       justify-content: space-between;
       align-items: center;
       gap: 14px;
-      padding-bottom: 16px;
-      margin-bottom: 18px;
+      padding-bottom: 18px;
+      margin-bottom: 20px;
       border-bottom: 1px solid var(--border-light);
     }
 
-    .site-bar-title {
-      font-weight: 700;
-      font-size: 0.95rem;
-      color: var(--navy-900);
-    }
+    .site-bar-title { font-weight: 700; font-size: 0.95rem; color: var(--navy-900); }
 
     .site-selector-wrap {
       display: flex;
@@ -616,11 +536,11 @@
       align-items: center;
       gap: 10px;
       flex: 1 1 360px;
-      max-width: 640px;
+      max-width: 720px;
     }
 
     .site-select {
-      flex: 1 1 280px;
+      flex: 1 1 300px;
       font-family: "Inter", sans-serif;
       font-size: 0.9rem;
       font-weight: 600;
@@ -639,15 +559,7 @@
       background-position: right 12px center;
     }
 
-    .site-select:hover {
-      border-color: var(--blue-600);
-    }
-
-    .site-select:focus-visible {
-      outline: 3px solid var(--solar-amber);
-      outline-offset: 2px;
-      border-color: var(--navy-900);
-    }
+    .site-select:hover { border-color: var(--blue-600); }
 
     .site-mode-badge {
       display: inline-flex;
@@ -660,10 +572,7 @@
       white-space: nowrap;
     }
 
-    .site-mode-badge.is-real {
-      background: var(--status-ok-bg);
-      color: var(--status-ok-fg);
-    }
+    .site-mode-badge.is-real { background: var(--status-ok-bg); color: var(--status-ok-fg); }
 
     .site-mode-badge.is-restricted {
       background: #e2e8f0;
@@ -675,20 +584,16 @@
       background: var(--bg-subtle);
       border: 1px solid var(--border-light);
       border-radius: var(--radius-md);
-      padding: 16px;
+      padding: 18px;
       margin-bottom: 22px;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 16px;
-      align-items: end;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 18px;
+      align-items: start;
       transition: opacity var(--transition);
     }
 
-    .controls-panel.is-disabled {
-      opacity: 0.55;
-      pointer-events: none;
-      user-select: none;
-    }
+    .controls-panel.is-disabled { opacity: 0.55; pointer-events: none; user-select: none; }
 
     .control-group label {
       display: flex;
@@ -698,6 +603,14 @@
       font-weight: 600;
       color: var(--navy-900);
       margin-bottom: 8px;
+    }
+
+    .control-hint {
+      display: block;
+      margin-top: 6px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      line-height: 1.4;
     }
 
     .control-badge {
@@ -710,18 +623,9 @@
       border-radius: 6px;
     }
 
-    input[type="range"] {
-      width: 100%;
-      accent-color: var(--solar-amber-dark);
-      cursor: pointer;
-      height: 6px;
-    }
+    input[type="range"] { width: 100%; accent-color: var(--solar-amber-dark); cursor: pointer; height: 6px; }
 
-    .btn-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+    .btn-group { display: flex; flex-wrap: wrap; gap: 8px; }
 
     .btn-chip {
       font-family: "Inter", sans-serif;
@@ -736,55 +640,26 @@
       transition: all var(--transition);
     }
 
-    .btn-chip:hover {
-      border-color: var(--blue-600);
-      color: var(--blue-600);
-    }
+    .btn-chip:hover { border-color: var(--blue-600); color: var(--blue-600); }
+    .btn-chip.active { background: var(--navy-900); border-color: var(--navy-900); color: #ffffff; }
 
-    .btn-chip.active {
-      background: var(--navy-900);
-      border-color: var(--navy-900);
-      color: #ffffff;
-    }
-
-    .charts-split {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 20px;
-    }
-
-    @media (min-width: 1060px) {
-      .charts-split {
-        grid-template-columns: 1fr 1.08fr;
-      }
-    }
+    .charts-split { display: grid; grid-template-columns: 1fr; gap: 22px; }
+    @media (min-width: 1060px) { .charts-split { grid-template-columns: 1fr 1.08fr; } }
 
     .plot-frame {
       position: relative;
       border: 1px solid var(--border-light);
       border-radius: var(--radius-md);
-      padding: 8px;
+      padding: 12px;
       background: #ffffff;
-      min-height: 440px;
+      min-height: 515px;
       overflow: hidden;
     }
 
-    .plot-canvas {
-      width: 100%;
-      height: 100%;
-      min-height: 422px;
-    }
+    .plot-canvas { width: 100%; height: 100%; min-height: 490px; }
 
-    /* État grisé & confidentiel pour les sites en accès restreint (Sites 2 à 6) */
     .plot-frame.is-restricted {
-      background:
-        repeating-linear-gradient(
-          -45deg,
-          #f1f5f9,
-          #f1f5f9 12px,
-          #e8eef5 12px,
-          #e8eef5 24px
-        );
+      background: repeating-linear-gradient(-45deg, #f1f5f9, #f1f5f9 12px, #e8eef5 12px, #e8eef5 24px);
       border: 1.5px solid #cbd5e1;
       display: flex;
       align-items: center;
@@ -792,136 +667,106 @@
       padding: 28px;
     }
 
-    .plot-frame.is-restricted .plot-canvas {
-      display: none;
-    }
+    .plot-frame.is-restricted .plot-canvas { display: none; }
+    .restricted-placeholder { display: none; max-width: 400px; text-align: center; background: rgba(255, 255, 255, 0.94); border: 1px solid #cbd5e1; border-radius: var(--radius-lg); padding: 26px 24px; }
+    .plot-frame.is-restricted .restricted-placeholder { display: flex; flex-direction: column; align-items: center; gap: 10px; }
 
-    .restricted-placeholder {
-      display: none;
-      max-width: 400px;
-      text-align: center;
-      background: rgba(255, 255, 255, 0.94);
-      border: 1px solid #cbd5e1;
-      border-radius: var(--radius-lg);
-      padding: 26px 24px;
-      box-shadow: 0 10px 25px -8px rgba(15, 23, 42, 0.12);
-    }
+    .restricted-icon { width: 48px; height: 48px; border-radius: 12px; background: #e2e8f0; color: #334155; display: grid; place-items: center; }
+    .restricted-tag { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #475569; background: #f1f5f9; border: 1px solid #cbd5e1; padding: 3px 10px; border-radius: 999px; }
+    .restricted-title { margin: 2px 0 0; font-family: "Plus Jakarta Sans", sans-serif; font-size: 1.05rem; font-weight: 700; color: #1e293b; }
+    .restricted-desc { margin: 0; font-size: 0.85rem; color: #64748b; line-height: 1.55; }
 
-    .plot-frame.is-restricted .restricted-placeholder {
+    .verdict-banner {
+      margin-top: 20px;
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-left: 4px solid var(--teal-600);
+      font-size: 0.9rem;
+      color: #14532d;
       display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
+      align-items: flex-start;
+      gap: 12px;
     }
-
-    .restricted-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 12px;
-      background: #e2e8f0;
-      color: #334155;
-      display: grid;
-      place-items: center;
-      margin-bottom: 2px;
+    .verdict-banner.is-warn {
+      background: #fff7ed;
+      border-color: #fed7aa;
+      border-left-color: var(--solar-amber-dark);
+      color: #7c2d12;
     }
-
-    .restricted-tag {
+    .verdict-banner.is-neutral {
+      background: var(--bg-subtle);
+      border-color: var(--border-light);
+      border-left-color: #94a3b8;
+      color: var(--text-secondary);
+    }
+    .verdict-badge {
       font-size: 0.72rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: #475569;
-      background: #f1f5f9;
-      border: 1px solid #cbd5e1;
-      padding: 3px 10px;
-      border-radius: 999px;
+      letter-spacing: 0.05em;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid currentColor;
+      white-space: nowrap;
+      margin-top: 2px;
     }
 
-    .restricted-title {
-      margin: 2px 0 0;
-      font-family: "Plus Jakarta Sans", sans-serif;
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: #1e293b;
-    }
-
-    .restricted-desc {
-      margin: 0;
-      font-size: 0.85rem;
-      color: #64748b;
-      line-height: 1.55;
-    }
-
-    .metrics-strip {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-      margin-top: 18px;
-    }
-
-    @media (min-width: 768px) {
-      .metrics-strip {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
+    .metrics-strip { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 16px; }
+    @media (min-width: 768px) { .metrics-strip { grid-template-columns: 1fr 1fr; } }
 
     .metric-box {
       background: var(--bg-subtle);
       border: 1px solid var(--border-light);
       border-left: 4px solid var(--blue-600);
       border-radius: var(--radius-sm);
-      padding: 14px 16px;
-      font-size: 0.88rem;
+      padding: 15px 18px;
+      font-size: 0.87rem;
     }
 
-    .metric-box.is-restricted {
-      border-left-color: #94a3b8;
-      color: var(--text-secondary);
+    .metric-box.is-restricted { border-left-color: #94a3b8; color: var(--text-secondary); }
+    .metric-box h4 { margin: 0 0 8px; font-size: 0.94rem; color: var(--navy-900); }
+    .metric-caption {
+      margin-top: 8px;
+      padding-top: 6px;
+      border-top: 1px solid var(--border-light);
+      font-size: 0.77rem;
+      color: var(--text-muted);
     }
 
-    .metric-box h4 {
-      margin: 0 0 6px;
-      font-size: 0.94rem;
-      color: var(--navy-900);
-    }
-
-    /* Tableau 30 Ans */
-    .table-legend {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
+    .suspect-note {
+      display: none;
+      margin-top: 12px;
       font-size: 0.82rem;
+      color: #475569;
+      background: #f1f5f9;
+      border-left: 4px solid #94a3b8;
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+    }
+    .suspect-note.is-visible { display: block; }
+
+    .p-note {
+      margin-top: 12px;
+      font-size: 0.8rem;
       color: var(--text-secondary);
-      margin-bottom: 12px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
     }
 
-    .legend-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-weight: 600;
-      font-size: 0.76rem;
-    }
-
+    .table-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 14px; }
+    .legend-pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-weight: 600; font-size: 0.76rem; }
     .legend-ok { background: var(--status-ok-bg); color: var(--status-ok-fg); }
+    .legend-mid { background: var(--status-mid-bg); color: var(--status-mid-fg); }
     .legend-low { background: var(--status-low-bg); color: var(--status-low-fg); }
     .legend-high { background: var(--status-high-bg); color: var(--status-high-fg); }
 
-    .table-scroll {
-      max-height: 460px;
-      overflow: auto;
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-md);
-      background: #ffffff;
-    }
-
-    table.pv-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.84rem;
-    }
+    .table-scroll { max-height: 460px; overflow: auto; border: 1px solid var(--border-light); border-radius: var(--radius-md); background: #ffffff; }
+    table.pv-table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
 
     table.pv-table thead th {
       position: sticky;
@@ -929,113 +774,42 @@
       z-index: 2;
       background: var(--navy-900);
       color: #ffffff;
-      padding: 11px 12px;
+      padding: 11px 10px;
       font-weight: 600;
       text-align: right;
       white-space: nowrap;
     }
 
     table.pv-table thead th:nth-child(1),
-    table.pv-table thead th:nth-child(2) {
-      text-align: center;
-    }
+    table.pv-table thead th:nth-child(2),
+    table.pv-table thead th:nth-child(10) { text-align: center; }
 
-    table.pv-table tbody td {
-      padding: 8px 12px;
-      border-bottom: 1px solid #f1f5f9;
-      text-align: right;
-    }
+    table.pv-table tbody td { padding: 8px 10px; border-bottom: 1px solid #f1f5f9; text-align: right; }
 
     table.pv-table tbody td:nth-child(1),
-    table.pv-table tbody td:nth-child(2) {
-      text-align: center;
-    }
+    table.pv-table tbody td:nth-child(2),
+    table.pv-table tbody td:nth-child(10) { text-align: center; }
 
-    table.pv-table tbody tr:nth-child(even) {
-      background: #fafbfd;
-    }
-
-    table.pv-table tbody tr.milestone td {
-      background: #eff6ff;
-      font-weight: 700;
-      color: var(--navy-900);
-    }
+    table.pv-table tbody tr:nth-child(even) { background: #fafbfd; }
+    table.pv-table tbody tr.milestone td { background: #eff6ff; font-weight: 700; color: var(--navy-900); }
 
     td.st-in { background: var(--status-ok-bg) !important; color: var(--status-ok-fg); font-weight: 700; }
+    td.st-mid { background: var(--status-mid-bg) !important; color: var(--status-mid-fg); font-weight: 700; }
     td.st-below { background: var(--status-low-bg) !important; color: var(--status-low-fg); font-weight: 700; }
     td.st-above { background: var(--status-high-bg) !important; color: var(--status-high-fg); font-weight: 700; }
 
-    .restricted-table-notice {
-      background: #f1f5f9;
-      border: 1.5px solid #cbd5e1;
-      border-radius: var(--radius-md);
-      padding: 36px 24px;
-      text-align: center;
-      color: #475569;
-    }
+    .restricted-table-notice { background: #f1f5f9; border: 1.5px solid #cbd5e1; border-radius: var(--radius-md); padding: 36px 24px; text-align: center; color: #475569; }
+    .restricted-table-notice h3 { margin: 0 0 8px; font-size: 1.05rem; color: #1e293b; }
+    .restricted-table-notice p { margin: 0 auto; max-width: 560px; font-size: 0.9rem; color: #64748b; }
 
-    .restricted-table-notice h3 {
-      margin: 0 0 8px;
-      font-size: 1.05rem;
-      color: #1e293b;
-    }
+    .scope-card { background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius-lg); padding: 26px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
+    .scope-text { margin: 0; font-size: 0.94rem; color: var(--text-primary); }
+    .scope-meta { font-size: 0.84rem; color: var(--text-secondary); border-top: 1px solid var(--border-light); padding-top: 12px; }
+    .scope-meta strong { display: block; color: var(--navy-900); }
 
-    .restricted-table-notice p {
-      margin: 0 auto;
-      max-width: 560px;
-      font-size: 0.9rem;
-      color: #64748b;
-    }
-
-    /* Cas d'usage méthodologiques */
-    .scope-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-lg);
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .scope-text {
-      margin: 0;
-      font-size: 0.94rem;
-      color: var(--text-primary);
-    }
-
-    .scope-meta {
-      font-size: 0.84rem;
-      color: var(--text-secondary);
-      border-top: 1px solid var(--border-light);
-      padding-top: 12px;
-    }
-
-    .scope-meta strong {
-      display: block;
-      color: var(--navy-900);
-    }
-
-    /* FAQ Accordéon Natif */
-    .faq-list {
-      max-width: 880px;
-      display: grid;
-      gap: 12px;
-    }
-
-    details.faq-item {
-      background: var(--bg-card);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-md);
-      padding: 16px 20px;
-      transition: border-color var(--transition);
-    }
-
-    details.faq-item[open] {
-      border-color: var(--blue-600);
-      box-shadow: var(--shadow-sm);
-    }
+    .faq-list { max-width: 900px; display: grid; gap: 12px; }
+    details.faq-item { background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 16px 20px; }
+    details.faq-item[open] { border-color: var(--blue-600); box-shadow: var(--shadow-sm); }
 
     details.faq-item summary {
       font-weight: 700;
@@ -1049,25 +823,11 @@
       gap: 12px;
     }
 
-    details.faq-item summary::after {
-      content: "+";
-      font-size: 1.25rem;
-      font-weight: 600;
-      color: var(--solar-amber-dark);
-      flex-shrink: 0;
-    }
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    details.faq-item summary::after { content: "+"; font-size: 1.25rem; font-weight: 600; color: var(--solar-amber-dark); flex-shrink: 0; }
+    details.faq-item[open] summary::after { content: "−"; }
+    details.faq-item p { margin: 12px 0 0; font-size: 0.92rem; color: var(--text-secondary); }
 
-    details.faq-item[open] summary::after {
-      content: "−";
-    }
-
-    details.faq-item p {
-      margin: 12px 0 0;
-      font-size: 0.92rem;
-      color: var(--text-secondary);
-    }
-
-    /* Bloc Contact / Expertise CTA */
     .cta-banner {
       background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-800) 100%);
       color: #ffffff;
@@ -1079,76 +839,21 @@
       align-items: center;
     }
 
-    @media (min-width: 860px) {
-      .cta-banner {
-        padding: 44px 40px;
-        grid-template-columns: 1.3fr 0.7fr;
-      }
-    }
+    @media (min-width: 860px) { .cta-banner { padding: 44px 40px; grid-template-columns: 1.3fr 0.7fr; } }
+    .cta-banner h2 { margin: 0 0 10px; font-size: clamp(1.45rem, 2.6vw, 2rem); color: #ffffff; }
+    .cta-banner p { margin: 0; color: #cbd5e1; font-size: 0.96rem; }
 
-    .cta-banner h2 {
-      margin: 0 0 10px;
-      font-size: clamp(1.45rem, 2.6vw, 2rem);
-      color: #ffffff;
-    }
+    .contact-box { background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.16); border-radius: var(--radius-md); padding: 20px; }
+    .contact-box .org { font-family: "Plus Jakarta Sans", sans-serif; font-weight: 800; font-size: 1.1rem; color: var(--solar-gold); margin-bottom: 6px; }
+    .contact-box p { font-size: 0.86rem; margin-bottom: 14px; }
 
-    .cta-banner p {
-      margin: 0;
-      color: #cbd5e1;
-      font-size: 0.96rem;
-    }
-
-    .contact-box {
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: var(--radius-md);
-      padding: 20px;
-    }
-
-    .contact-box .org {
-      font-family: "Plus Jakarta Sans", sans-serif;
-      font-weight: 800;
-      font-size: 1.1rem;
-      color: var(--solar-gold);
-      margin-bottom: 6px;
-    }
-
-    .contact-box p {
-      font-size: 0.86rem;
-      margin-bottom: 14px;
-    }
-
-    /* Footer */
-    footer {
-      background: var(--navy-950);
-      color: #94a3b8;
-      padding: 28px 20px;
-      font-size: 0.84rem;
-    }
-
-    .footer-inner {
-      max-width: 1320px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 14px;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after {
-        transition-duration: 0.01ms !important;
-        animation-duration: 0.01ms !important;
-      }
-    }
+    footer { background: var(--navy-950); color: #94a3b8; padding: 28px 20px; font-size: 0.84rem; }
+    .footer-inner { max-width: 1320px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; }
   </style>
 </head>
 <body>
   <a href="#main-content" class="skip-link">Aller au contenu principal</a>
 
-  <!-- Barre de navigation -->
   <header class="navbar" role="banner">
     <div class="nav-inner">
       <a href="#" class="brand-lockup" aria-label="PV Central (PVCentral_Analysis) par NovaKnowledge.int">
@@ -1179,7 +884,6 @@
   </header>
 
   <main id="main-content">
-    <!-- Hero Section -->
     <section class="hero" aria-labelledby="hero-heading">
       <div class="hero-grid">
         <div>
@@ -1190,7 +894,7 @@
             Modélisez la production et évaluez la <span class="accent">dérive de performance</span> de vos centrales PV
           </h1>
           <p class="hero-lead">
-            <strong>PV Central (PVCentral_Analysis)</strong> confronte vos relevés d'exploitation à une chaîne physique radiative, optique et thermique (pvlib / PVGIS-SARAH3) afin de quantifier les écarts de performance, repérer les anomalies et simuler des scénarios sur 30 ans.
+            <strong>PV Central (PVCentral_Analysis)</strong> compare vos relevés de production réels à une modélisation physique complète (pvlib / PVGIS-SARAH3) afin de distinguer la météo normale d'une perte technique, d'analyser les seuils <strong>P50 / P75 / P90</strong> et de simuler l'évolution sur <strong>30 ans</strong> d'exploitation.
           </p>
           <div class="hero-actions">
             <a href="#atelier-pv" class="btn-primary">Ouvrir le simulateur multi-sites</a>
@@ -1198,8 +902,8 @@
           </div>
           <div class="hero-proof">
             <span>✓ Réanalyse horaire PVGIS-SARAH3 (2005–2023)</span>
-            <span>✓ Métriques MBE, RMSE &amp; enveloppe [Min, Max]</span>
-            <span>✓ 7 sites configurés (Sites 0–1 publics, Sites 2–6 sous confidentialité)</span>
+            <span>✓ Seuils P50, P75, P90 &amp; métriques MBE / RMSE</span>
+            <span>✓ 9 centrales (3 séries publiques de référence, 6 sites sous confidentialité)</span>
           </div>
         </div>
 
@@ -1230,19 +934,17 @@
       </div>
     </section>
 
-    <!-- Bandeau KPI Dynamiques -->
     <div class="container">
       <section class="kpi-grid" id="kpiGrid" aria-label="Indicateurs clés de performance"></section>
     </div>
 
-    <!-- Présentation & Méthode Physique -->
     <section id="fonctionnalites" class="section">
       <div class="container">
         <div class="section-head">
           <span class="section-kicker">Architecture Physique &amp; Diagnostic</span>
-          <h2 class="section-title">Décomposer la variabilité climatique, les pertes d'exploitation et la dérive des modules</h2>
+          <h2 class="section-title">Séparer la variabilité météo, les pertes d'exploitation et l'usure des panneaux</h2>
           <p class="section-desc">
-            Un écart de productible annuel ou mensuel peut résulter de la variabilité météorologique, d'un masquage, d'un encrassement, d'une indisponibilité ou d'une atténuation progressive des modules. Le modèle physique distingue les paramètres explicites des écarts résiduels.
+            Une baisse de production peut provenir d'une année moins ensoleillée, d'un encrassement, d'un ombrage, d'un arrêt onduleur ou du vieillissement des modules. Le modèle physique calcule la référence climatique attendue pour isoler les écarts réels.
           </p>
         </div>
 
@@ -1251,43 +953,67 @@
             <div class="icon-badge" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"></path><path d="m19 9-5 5-4-4-3 3"></path></svg>
             </div>
-            <h3>Irradiance POA &amp; Optique AOI/IAM</h3>
+            <h3>Ensoleillement utile (POA &amp; optique AOI/IAM)</h3>
             <p>
-              Calcul de l'irradiance dans le plan incliné (POA) à partir de PVGIS-SARAH3, position solaire et modificateur d'angle d'incidence selon la loi d'ASHRAE.
+              Calcul de l'irradiance reçue dans le plan incliné des panneaux (POA) à partir de PVGIS-SARAH3, intégrant la réflexion vitrée selon l'angle d'incidence (modèle ASHRAE).
             </p>
+            <span class="plain-gloss"><strong>En clair :</strong> mesure la lumière solaire réellement captée selon l'inclinaison et l'orientation du toit.</span>
           </article>
 
           <article class="feature-card">
             <div class="icon-badge" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"></path></svg>
             </div>
-            <h3>Thermique SAPM &amp; Conversion AC</h3>
+            <h3>Effet thermique (SAPM) &amp; conversion AC</h3>
             <p>
-              Estimation de la température de cellule (modèle SAPM), prise en compte du coefficient thermique en puissance et des pertes système pour simuler la production AC.
+              Estimation horaire de la température de cellule (modèle SAPM) à partir de l'irradiance, de la température ambiante et du vent, puis application du coefficient thermique et des pertes système.
             </p>
+            <span class="plain-gloss"><strong>En clair :</strong> intègre la baisse naturelle de rendement des panneaux lorsqu'ils chauffent au soleil.</span>
           </article>
 
           <article class="feature-card">
             <div class="icon-badge" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
             </div>
-            <h3>Enveloppe Interannuelle &amp; Métriques</h3>
+            <h3>Seuils P50 / P75 / P90 &amp; métriques d'écart</h3>
             <p>
-              Confrontation des relevés réels à l'enveloppe [Min, Max] modulée par (1 − r)<sup>âge</sup>, complétée par les indicateurs MBE et RMSE et la projection sur 30 ans.
+              Combinaison quadratique de la variabilité climatique interannuelle (2005–2023) et des incertitudes de données/modèle pour situer chaque année sur 30 ans d'exploitation.
             </p>
+            <span class="plain-gloss"><strong>En clair :</strong> compare la production réelle à une année moyenne (P50), prudente (P75) ou très défavorable (P90).</span>
           </article>
         </div>
+
+        <details class="protocol-box">
+          <summary>Protocole physique complet &amp; formulation des incertitudes (standard de reproductibilité)</summary>
+          <div class="protocol-grid">
+            <div class="protocol-item">
+              <strong>1. Forçage radiatif &amp; transposition POA</strong>
+              Séries horaires PVGIS-SARAH3 sur 19 années complètes (2005–2023). Décomposition/transposition de l'irradiance globale horizontale vers le plan incliné (tilt, azimut) et modificateur d'angle d'incidence optique <code>IAM</code> selon la formulation d'ASHRAE.
+            </div>
+            <div class="protocol-item">
+              <strong>2. Modèle électro-thermique &amp; sortie AC</strong>
+              Température de cellule calculée via le modèle empirique Sandia (<code>SAPM</code>) selon la configuration de montage, couplée au coefficient thermique en puissance <code>γ<sub>Pmp</sub></code> et aux pertes globales de chaîne (câblage, onduleur, disponibilité nominale) à l'état neuf (<code>année 1</code>).
+            </div>
+            <div class="protocol-item">
+              <strong>3. Loi d'évolution &amp; taux apparent r</strong>
+              Projection annuelle sur 30 ans selon <code>E(n) = E<sub>1</sub> · (1 − r)<sup>n − 1</sup></code> pour <code>n ∈ [1, 30]</code>. En exploitation, le paramètre <code>r</code> agrège la dégradation intrinsèque des cellules et d'éventuelles pertes cumulatives non corrigées (encrassement, ombrage végétal).
+            </div>
+            <div class="protocol-item">
+              <strong>4. Quantiles probabilistes P50 / P75 / P90</strong>
+              Sous l'hypothèse d'une distribution normale centrée sur <code>P50 = E(n)</code>, l'écart-type relatif combiné vaut <code>σ<sub>total</sub> = √(σ<sub>météo</sub>² + σ<sub>sat</sub>² + σ<sub>modèle</sub>²)</code> avec <code>σ<sub>sat</sub> = 4,0 %</code> et <code>σ<sub>modèle</sub> = 3,0 %</code> (1σ, hypothèses d'expert à valider). Facteurs : <code>z<sub>75</sub> = 0,6745</code>, <code>z<sub>90</sub> = 1,2816</code>.
+            </div>
+          </div>
+        </details>
       </div>
     </section>
 
-    <!-- Atelier Interactif : Graphiques + Métriques -->
     <section id="atelier-pv" class="section section-alt">
       <div class="container">
         <div class="section-head">
           <span class="section-kicker">Simulateur Interactif Multi-Sites</span>
-          <h2 class="section-title">Profil mensuel &amp; couloir annuel de production</h2>
+          <h2 class="section-title">Profil mensuel &amp; couloir annuel de production (P50 / P75 / P90)</h2>
           <p class="section-desc">
-            Sélectionnez l'un des 7 sites dans le menu déroulant, ajustez l'âge du système, le taux annuel paramétré ou isolez une année d'exploitation pour comparer le modèle aux séries affichées.
+            Choisissez une centrale, ajustez l'année d'exploitation simulée ou le taux d'évolution annuel, ou isolez une année précise pour vérifier si la production réelle reste cohérente avec le climat local.
           </p>
         </div>
 
@@ -1295,15 +1021,7 @@
           <div class="site-bar" role="region" aria-label="Sélection du site photovoltaïque">
             <label for="siteSelect" class="site-bar-title">Centrale photovoltaïque sélectionnée :</label>
             <div class="site-selector-wrap">
-              <select id="siteSelect" class="site-select" aria-label="Choisir une centrale photovoltaïque parmi les 7 sites">
-                <option value="site_0_eloyes">Site 0 — Éloyes, France (2,88 kWc • 2011–2026)</option>
-                <option value="site_1_pereybere">Site 1 — Pereybère, Maurice (5,10 kWc • 2024–2026)</option>
-                <option value="site_2_pau">Site 2 — Pau, France (accès restreint • 6,00 kWc)</option>
-                <option value="site_3_bel_ombre">Site 3 — Bel Ombre, Maurice (accès restreint • 10,00 kWc)</option>
-                <option value="site_4_port_louis">Site 4 — Port Louis, Maurice (accès restreint • 15,00 kWc)</option>
-                <option value="site_5_lausanne">Site 5 — Lausanne, Suisse (accès restreint • 8,00 kWc)</option>
-                <option value="site_6_briancon">Site 6 — Briançon, France (accès restreint • 7,20 kWc)</option>
-              </select>
+              <select id="siteSelect" class="site-select" aria-label="Choisir une centrale photovoltaïque"></select>
               <span class="site-mode-badge is-real" id="siteModeBadge">Données de référence</span>
             </div>
           </div>
@@ -1311,18 +1029,20 @@
           <div class="controls-panel" id="controlsPanel" role="region" aria-label="Paramètres de simulation">
             <div class="control-group">
               <label for="rngAge">
-                <span>Âge du système</span>
-                <span class="control-badge mono" id="lblAge">10 ans</span>
+                <span>Année d'exploitation simulée</span>
+                <span class="control-badge mono" id="lblAge">Année 10</span>
               </label>
-              <input type="range" id="rngAge" min="0" max="30" step="1" value="10" />
+              <input type="range" id="rngAge" min="1" max="30" step="1" value="10" />
+              <span class="control-hint">Ajuste la bande orange mensuelle à l'année d'exploitation choisie (1 à 30).</span>
             </div>
 
             <div class="control-group">
               <label for="rngRate">
-                <span>Taux annuel paramétré</span>
-                <span class="control-badge mono" id="lblRate">0.50 %/an</span>
+                <span>Taux annuel paramétré (r)</span>
+                <span class="control-badge mono" id="lblRate">0,50 %/an</span>
               </label>
               <input type="range" id="rngRate" min="0" max="5" step="0.05" value="0.50" />
+              <span class="control-hint">Cumule dégradation modules et pertes d'exploitation.</span>
             </div>
 
             <div class="control-group">
@@ -1331,6 +1051,7 @@
                 <span class="control-badge mono" id="lblYear">Toutes</span>
               </label>
               <input type="range" id="rngYear" min="2011" max="2026" step="1" value="2011" />
+              <span class="control-hint">Isole une année et synchronise son année d'exploitation.</span>
             </div>
 
             <div class="control-group">
@@ -1339,11 +1060,11 @@
                 <button type="button" class="btn-chip active" id="btnAll">Toutes années</button>
                 <button type="button" class="btn-chip" id="btnReset">Réinitialiser</button>
               </div>
+              <span class="control-hint">Revenir à la vue multi-annuelle complète.</span>
             </div>
           </div>
 
           <div class="charts-split">
-            <!-- Cadre Graphique Mensuel -->
             <div id="frameMonth" class="plot-frame" aria-label="Graphique de production mensuelle">
               <div id="chartMonth" class="plot-canvas"></div>
               <div class="restricted-placeholder" role="status" aria-live="polite">
@@ -1361,8 +1082,7 @@
               </div>
             </div>
 
-            <!-- Cadre Graphique Annuel -->
-            <div id="frameYear" class="plot-frame" aria-label="Graphique du couloir annuel sur 30 ans">
+            <div id="frameYear" class="plot-frame" aria-label="Graphique du couloir annuel (30 ans)">
               <div id="chartYear" class="plot-canvas"></div>
               <div class="restricted-placeholder" role="status" aria-live="polite">
                 <div class="restricted-icon" aria-hidden="true">
@@ -1372,7 +1092,7 @@
                   </svg>
                 </div>
                 <span class="restricted-tag">Confidentialité Client • Accès Restreint</span>
-                <h3 class="restricted-title">Couloir annuel 30 ans masqué</h3>
+                <h3 class="restricted-title">Couloir annuel masqué</h3>
                 <p class="restricted-desc">
                   Les séries historiques annuelles et les projections de productible associées à cette centrale sont réservées aux exploitants habilités.
                 </p>
@@ -1380,22 +1100,26 @@
             </div>
           </div>
 
+          <div class="verdict-banner" id="verdictBanner" role="status" aria-live="polite"></div>
+
           <div class="metrics-strip">
             <div class="metric-box" id="boxMetricsMonth"></div>
             <div class="metric-box" id="boxMetricsYear"></div>
           </div>
+
+          <div class="suspect-note" id="suspectDataNote" role="note"></div>
+          <div class="p-note" id="pMethodologyNote"></div>
         </div>
       </div>
     </section>
 
-    <!-- Table Annuelle de Prévision sur 30 Ans -->
     <section id="projection-30ans" class="section">
       <div class="container">
         <div class="section-head">
-          <span class="section-kicker">Scénario sur 30 Ans</span>
-          <h2 class="section-title">Table annuelle de simulation (30 ans dès mise en service)</h2>
+          <span class="section-kicker">Scénario 30 ans</span>
+          <h2 class="section-title">Table annuelle de simulation (30 ans)</h2>
           <p class="section-desc">
-            Projection de l'enveloppe [Min, Max], de la moyenne annuelle et du cumul énergétique à partir de l'année de mise en service du site actif, confrontée aux séries enregistrées.
+            Projection de l'enveloppe climatique [Min, Max], des seuils probabilistes <strong>P90, P75, P50</strong> et du cumul énergétique sur 30 ans à partir de la mise en service, confrontée aux bilans annuels mesurés.
           </p>
         </div>
 
@@ -1403,22 +1127,26 @@
           <div class="table-legend" id="tableLegend">
             <span>Statut des séries :</span>
             <span class="legend-pill legend-ok">Dans l'enveloppe [Min, Max]</span>
-            <span class="legend-pill legend-low">Sous le minimum</span>
+            <span class="legend-pill legend-mid">Entre P90 et P75</span>
+            <span class="legend-pill legend-low">Sous le minimum / &lt; P90</span>
             <span class="legend-pill legend-high">Au-dessus du maximum</span>
-            <span>• <em>(4m)</em> / <em>(10m)</em> = cumul partiel comparé au prorata mensuel.</span>
+            <span>• Seuils : <code>≥ P50</code> (central), <code>P75–P50</code> (prudent), <code>P90–P75</code> (bas), <code>&lt; P90</code> (déficit).</span>
           </div>
 
           <div class="table-scroll" id="tableScrollWrap">
             <table class="pv-table">
               <thead>
                 <tr>
-                  <th>Âge</th>
+                  <th>Année d'exploitation</th>
                   <th>Année</th>
                   <th>Min (kWh)</th>
-                  <th>Moy (kWh)</th>
+                  <th>P90 (kWh)</th>
+                  <th>P75 (kWh)</th>
+                  <th>P50 (kWh)</th>
                   <th>Max (kWh)</th>
-                  <th>Cumul Moy (kWh)</th>
+                  <th>Cumul P50 30a (kWh)</th>
                   <th>Réel (kWh)</th>
+                  <th>Position</th>
                 </tr>
               </thead>
               <tbody id="forecastTbody"></tbody>
@@ -1428,14 +1156,13 @@
           <div class="restricted-table-notice" id="restrictedTableNotice" style="display: none;" role="status">
             <h3>Données de projection confidentielles</h3>
             <p>
-              Le détail annuel sur 30 ans et les bilans d'exploitation de ce site client sont protégés. Sélectionnez un site de référence public (Sites 0 ou 1) ou contactez NovaKnowledge.int pour obtenir une accréditation.
+              Le détail annuel sur 30 ans et les bilans d'exploitation de ce site client sont protégés. Sélectionnez un site de référence public (Sites 0, 1 ou PVcentral2016) ou contactez NovaKnowledge.int pour obtenir une accréditation.
             </p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Périmètre d'Application -->
     <section id="benefices" class="section section-alt">
       <div class="container">
         <div class="section-head">
@@ -1449,11 +1176,11 @@
         <div class="cards-3">
           <article class="scope-card">
             <p class="scope-text">
-              Confronter les bilans mensuels et annuels à une enveloppe interannuelle [Min, Max] permet de replacer chaque année d'exploitation dans sa variabilité climatique avant d'imputer un écart à un défaut matériel.
+              Confronter les bilans mensuels et annuels à une enveloppe interannuelle [Min, Max] et aux seuils P50 / P75 / P90 permet de replacer chaque année d'exploitation dans sa variabilité climatique avant d'imputer un écart à un défaut matériel.
             </p>
             <div class="scope-meta">
               <strong>Audit de performance d'installation existante</strong>
-              <span>Séries suivies : Éloyes (2011–2026) &amp; Pereybère (2024–2026)</span>
+              <span>Séries suivies : Éloyes (2011–2026), Pereybère (2024–2026) &amp; PVcentral2016 (2023–2026)</span>
             </div>
           </article>
 
@@ -1463,7 +1190,7 @@
             </p>
             <div class="scope-meta">
               <strong>Planification technique &amp; scénarios long terme</strong>
-              <span>Paramètres ajustables : âge du système, taux annuel, année cible</span>
+              <span>Paramètres ajustables : année d'exploitation, taux annuel r, année cible</span>
             </div>
           </article>
 
@@ -1480,47 +1207,38 @@
       </div>
     </section>
 
-    <!-- FAQ -->
     <section id="faq" class="section">
       <div class="container">
         <div class="section-head">
           <span class="section-kicker">Questions Fréquentes</span>
-          <h2 class="section-title">Méthodologie, limites et périmètre</h2>
+          <h2 class="section-title">Comprendre les indicateurs, les limites et le périmètre</h2>
         </div>
 
         <div class="faq-list">
           <details class="faq-item">
+            <summary>Que signifient concrètement P50, P75 et P90 pour mon installation ?</summary>
+            <p>
+              Ils permettent de situer la production attendue face aux aléas météo : <strong>P50</strong> correspond à une année moyenne (1 chance sur 2 d'être dépassée) ; <strong>P75</strong> est un repère prudent (dépassé 3 années sur 4, <code>z = 0,6745</code>) ; <strong>P90</strong> est un seuil sécurisé utilisé en financement solaire (dépassé 9 années sur 10, <code>z = 1,2816</code>). Techniquement, ils sont calculés sous une loi normale centrée sur P50 avec un écart-type relatif combiné <code>σ<sub>total</sub></code> intégrant la variabilité météo interannuelle et deux incertitudes systématiques à 1<code>σ</code> (4,0 % satellite/transposition et 3,0 % modèle/configuration, hypothèses d'expert à valider).
+            </p>
+          </details>
+
+          <details class="faq-item">
             <summary>Comment est calculée l'enveloppe [Min, Max] affichée sur les graphiques ?</summary>
             <p>
-              Elle provient de la dispersion interannuelle de la série climatique de référence (PVGIS-SARAH3, 2005–2023) traitée par le modèle physique pvlib, puis modulée par le facteur annuel (1 − r)<sup>âge</sup>. Elle représente la variabilité météorologique de la réanalyse et non un intervalle de confiance statistique paramétrique.
+              Elle représente la dispersion des années météo réelles de la réanalyse climatique de référence (PVGIS-SARAH3, 2005–2023) passées dans la chaîne physique pvlib, puis ajustées selon l'année d'exploitation par le facteur <code>(1 − r)<sup>année − 1</sup></code>. Elle illustre l'amplitude climatique historique du site et non un intervalle de confiance paramétrique.
             </p>
           </details>
 
           <details class="faq-item">
             <summary>Que signifient les indicateurs MBE et RMSE sous les graphiques ?</summary>
             <p>
-              Le <strong>MBE</strong> (Mean Bias Error) mesure l'écart moyen (réel moins modèle) : une valeur négative indique que la production observée est inférieure à la moyenne modélisée pour l'âge considéré. Le <strong>RMSE</strong> (Root Mean Square Error) quantifie l'amplitude quadratique des écarts mensuels ou annuels.
-            </p>
-          </details>
-
-          <details class="faq-item">
-            <summary>Pourquoi certains points sortent-ils du couloir [Min, Max] ?</summary>
-            <p>
-              Un point hors bande signale un écart entre la configuration nominale simulée et la série observée : masquage ou végétation, encrassement, arrêt onduleur/réseau, incertitude sur la géométrie/puissance installée, ou année météorologique particulière. Il sert à orienter une vérification ciblée.
-            </p>
-          </details>
-
-          <details class="faq-item">
-            <summary>Pourquoi les graphiques des sites 2 à 6 sont-ils grisés en accès restreint ?</summary>
-            <p>
-              Afin de préserver la confidentialité des données d'exploitation de nos clients partenaires, les courbes mensuelles, trajectoires annuelles et relevés de production des centrales 2 à 6 ne sont pas publiés publiquement. Seules les caractéristiques nominales publiques (puissance crête, orientation, localisation générale) restent visibles.
+              Le <strong>MBE</strong> (<em>Mean Bias Error</em>, ou biais moyen) indique l'écart moyen entre la production mesurée et le modèle (<code>Réel − Modèle</code>) : un MBE négatif signifie que la centrale produit moins que l'attendu théorique à année d'exploitation égale. Le <strong>RMSE</strong> (<em>Root Mean Square Error</em>, ou erreur quadratique moyenne) mesure l'amplitude typique des écarts mois par mois ou année par année. En mode « Toutes années », chaque point est évalué à son année d'exploitation réelle (<code>Année − Mise en service + 1</code>).
             </p>
           </details>
         </div>
       </div>
     </section>
 
-    <!-- Contact & Expertise CTA Final -->
     <section id="contact" class="section section-alt">
       <div class="container">
         <div class="cta-banner">
@@ -1551,12 +1269,18 @@
         <strong style="color: #e2e8f0;">PV Central (PVCentral_Analysis)</strong> — Développé par <strong>NovaKnowledge.int</strong> • Chaîne physique pvlib &amp; visualisation Plotly.
       </div>
       <div>
-        Réanalyse : PVGIS-SARAH3 (2005–2023) • 7 sites (Sites 0–1 publics, Sites 2–6 sous confidentialité client).
+        Réanalyse : PVGIS-SARAH3 (2005–2023) • P50 / P75 / P90 (hypothèses d'incertitude à valider) • 9 sites.
       </div>
     </div>
   </footer>
 
   <script>
+    const U_SATELLITE_DEF = 0.04;
+    const U_MODEL_DEF = 0.03;
+    const Z_P75 = 0.6744897501960817;
+    const Z_P90 = 1.2815515655446004;
+    const FORECAST_HORIZON_YEARS = 30;
+
     function buildRealPtsFromMatrix(years, matrix) {
       const pts = [];
       for (let r = 0; r < years.length; r++) {
@@ -1590,7 +1314,7 @@
             cnt += 1;
           }
         }
-        realAnnual.push(cnt > 0 ? Number(sum.toFixed(2)) : null);
+        realAnnual.push(cnt > 0 ? Number(sum.toFixed(3)) : null);
         realMonthsCount.push(cnt);
         realMatrixMask.push(mask);
       }
@@ -1603,14 +1327,49 @@
       };
     }
 
-    function makeOpSeries(startYear, forecastYears) {
+    function makeOpSeries(startYear, forecastYears = FORECAST_HORIZON_YEARS) {
       const opAges = [];
       const opYears = [];
-      for (let a = 0; a <= forecastYears; a++) {
-        opAges.push(a);
-        opYears.push(startYear + a);
+      for (let opYearNum = 1; opYearNum <= forecastYears; opYearNum++) {
+        opAges.push(opYearNum);
+        opYears.push(startYear + opYearNum - 1);
       }
       return { op_ages: opAges, op_years: opYears };
+    }
+
+    function getOpYearNumber(calendarYear, startOpYear) {
+      return Math.max(1, Math.min(FORECAST_HORIZON_YEARS, calendarYear - startOpYear + 1));
+    }
+
+    function computeSiteStats(D) {
+      if (!D || D.meta.restricted_access) return null;
+      const uSat = (D.uncertainty && typeof D.uncertainty.u_satellite === "number")
+        ? D.uncertainty.u_satellite
+        : U_SATELLITE_DEF;
+      const uMod = (D.uncertainty && typeof D.uncertainty.u_model === "number")
+        ? D.uncertainty.u_model
+        : U_MODEL_DEF;
+
+      const uWeather = (D.uncertainty && typeof D.uncertainty.u_weather === "number")
+        ? D.uncertainty.u_weather
+        : 0;
+
+      const uTotal = (D.uncertainty && typeof D.uncertainty.u_total === "number")
+        ? D.uncertainty.u_total
+        : Math.sqrt(uWeather ** 2 + uSat ** 2 + uMod ** 2);
+
+      const p50_0 = typeof D.p50 === "number" ? D.p50 : D.ann_mean;
+      const p75_0 = typeof D.p75 === "number" ? D.p75 : p50_0 * (1.0 - Z_P75 * uTotal);
+      const p90_0 = typeof D.p90 === "number" ? D.p90 : p50_0 * (1.0 - Z_P90 * uTotal);
+
+      return { uWeather, uSat, uMod, uTotal, p50_0, p75_0, p90_0 };
+    }
+
+    function getPPosition(obsV, p50V, p75V, p90V) {
+      if (obsV < p90V) return "< P90";
+      if (obsV < p75V) return "P90–P75";
+      if (obsV < p50V) return "P75–P50";
+      return "≥ P50";
     }
 
     const ELOYES_YEARS = [2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026];
@@ -1633,8 +1392,10 @@
       [25, 50, 164, 274, 295, 328, 382, 269, 257, 127, null, null]
     ];
     const eloyesReal = buildRealSummaryFromMatrix(ELOYES_YEARS, ELOYES_MATRIX);
-    const eloyesOp = makeOpSeries(2011, 30);
-    const pereybereOp = makeOpSeries(2024, 30);
+
+    const eloyesOp = makeOpSeries(2011, FORECAST_HORIZON_YEARS);
+    const pereybereOp = makeOpSeries(2024, FORECAST_HORIZON_YEARS);
+    const pvCentral2016Op = makeOpSeries(2016, FORECAST_HORIZON_YEARS);
 
     const MONTHS_FR = ["Jan", "Fév", "Mar", "Avr", "Mai", "Juin", "Juil", "Août", "Sep", "Oct", "Nov", "Déc"];
 
@@ -1654,7 +1415,7 @@
           period_pvgis: "2005–2023",
           start_op_year: 2011,
           current_year: 2026,
-          forecast_years: 30,
+          forecast_years: FORECAST_HORIZON_YEARS,
           init_age: 10,
           init_rate: 0.005
         },
@@ -1666,6 +1427,7 @@
         ann_mean: 2923.572,
         ann_min: 2669.208,
         ann_max: 3255.351,
+        uncertainty: { u_weather: 0.0431, u_satellite: U_SATELLITE_DEF, u_model: U_MODEL_DEF },
         op_ages: eloyesOp.op_ages,
         op_years: eloyesOp.op_years,
         ...eloyesReal
@@ -1685,7 +1447,7 @@
           period_pvgis: "2005–2023",
           start_op_year: 2024,
           current_year: 2026,
-          forecast_years: 30,
+          forecast_years: FORECAST_HORIZON_YEARS,
           init_age: 1,
           init_rate: 0.005
         },
@@ -1697,6 +1459,7 @@
         ann_mean: 8312.678,
         ann_min: 7944.593,
         ann_max: 8507.178,
+        uncertainty: { u_weather: 0.0182, u_satellite: U_SATELLITE_DEF, u_model: U_MODEL_DEF },
         op_ages: pereybereOp.op_ages,
         op_years: pereybereOp.op_years,
         real_pts: [
@@ -1736,90 +1499,111 @@
           [true, true, true, true, true, true, true, true, true, true, false, false]
         ]
       },
-      site_2_pau: {
+      site_7_pvcentral2016: {
         meta: {
-          id: "site_2_pau",
-          site: "Site 2 — Pau, France",
-          badge: "Accès restreint",
-          restricted_access: true,
-          region: "Nouvelle-Aquitaine, France",
-          kwp: 6.0,
-          tilt: 25.0,
-          azimuth: 180.0,
-          start_op_year: 2020,
+          id: "site_7_pvcentral2016",
+          site: "PVcentral2016 — Maurice",
+          badge: "2016–2026",
+          restricted_access: false,
+          lat: -20.233,
+          lon: 57.516,
+          alt: 420.0,
+          kwp: 50.0,
+          tilt: 15.0,
+          azimuth: 0.0,
+          period_pvgis: "2005–2023",
+          start_op_year: 2016,
           current_year: 2026,
-          forecast_years: 30,
-          init_age: 5,
+          forecast_years: FORECAST_HORIZON_YEARS,
+          init_age: 10,
           init_rate: 0.005
-        }
+        },
+        months: MONTHS_FR,
+        monthly_mean: [6848.805, 6049.447, 6258.496, 5618.012, 5115.84, 4581.714, 4709.001, 5251.243, 5947.911, 6593.277, 6609.353, 7159.673],
+        monthly_std: [569.785, 373.101, 463.535, 401.492, 370.685, 293.521, 308.019, 443.628, 345.104, 398.448, 325.18, 417.569],
+        monthly_min: [5892.346, 5521.353, 5256.047, 4961.215, 4543.725, 3928.065, 4180.15, 4455.153, 5427.3, 5824.975, 6006.274, 6234.209],
+        monthly_max: [7934.358, 6860.355, 7118.773, 6482.406, 5802.531, 5094.179, 5243.198, 6012.175, 6712.799, 7397.714, 7295.071, 7831.183],
+        ann_mean: 70742.772,
+        ann_min: 67342.885,
+        ann_max: 73988.381,
+        uncertainty: {
+          u_weather: 0.02218,
+          u_satellite: 0.04,
+          u_model: 0.03,
+          u_total: 0.0547,
+          u_total_10y: 0.05049
+        },
+        p50: 70742.772,
+        p75: 68132.719,
+        p90: 65783.589,
+        specific_yield_kwh_per_kwc: { p50: 1414.86, p75: 1362.65, p90: 1315.67 },
+        degradation_rate: 0.005,
+        op_ages: pvCentral2016Op.op_ages,
+        op_years: pvCentral2016Op.op_years,
+        real_pts: [
+          { x: 0, y: 4212.7, year: 2023, month: 1 },
+          { x: 2, y: 1548.3, year: 2023, month: 3 },
+          { x: 3, y: 4680.6, year: 2023, month: 4 },
+          { x: 4, y: 4257.5, year: 2023, month: 5 },
+          { x: 5, y: 4479.1, year: 2023, month: 6 },
+          { x: 6, y: 4614.5, year: 2023, month: 7 },
+          { x: 7, y: 5101.2, year: 2023, month: 8 },
+          { x: 8, y: 5549.3, year: 2023, month: 9 },
+          { x: 9, y: 5237.9, year: 2023, month: 10 },
+          { x: 10, y: 5384.1, year: 2023, month: 11 },
+          { x: 11, y: 5141.7, year: 2023, month: 12 },
+          { x: 0, y: 4510.2, year: 2024, month: 1 },
+          { x: 1, y: 5297.4, year: 2024, month: 2 },
+          { x: 2, y: 5391.8, year: 2024, month: 3 },
+          { x: 3, y: 4443.0, year: 2024, month: 4 },
+          { x: 4, y: 4621.2, year: 2024, month: 5 },
+          { x: 5, y: 35.523, year: 2024, month: 6, suspect: true },
+          { x: 6, y: 4289.6, year: 2024, month: 7 },
+          { x: 7, y: 4123.0, year: 2024, month: 8 },
+          { x: 8, y: 4617.0, year: 2024, month: 9 },
+          { x: 9, y: 5143.5, year: 2024, month: 10 },
+          { x: 10, y: 5160.5, year: 2024, month: 11 },
+          { x: 11, y: 5718.7, year: 2024, month: 12 },
+          { x: 0, y: 6218.4, year: 2025, month: 1 },
+          { x: 1, y: 4449.9, year: 2025, month: 2 },
+          { x: 2, y: 5522.0, year: 2025, month: 3 },
+          { x: 3, y: 4549.0, year: 2025, month: 4 },
+          { x: 4, y: 4403.0, year: 2025, month: 5 },
+          { x: 5, y: 4375.0, year: 2025, month: 6 },
+          { x: 6, y: 4778.0, year: 2025, month: 7 },
+          { x: 7, y: 4998.0, year: 2025, month: 8 },
+          { x: 8, y: 4815.0, year: 2025, month: 9 },
+          { x: 9, y: 5993.0, year: 2025, month: 10 },
+          { x: 10, y: 5051.6, year: 2025, month: 11 },
+          { x: 11, y: 5470.5, year: 2025, month: 12 }
+        ],
+        real_years: [2023, 2024, 2025, 2026],
+        real_annual: [50206.9, 53351.423, 60623.4, null],
+        real_months_count: [11, 12, 12, 0],
+        real_matrix_mask: [
+          [true, false, true, true, true, true, true, true, true, true, true, true],
+          [true, true, true, true, true, true, true, true, true, true, true, true],
+          [true, true, true, true, true, true, true, true, true, true, true, true],
+          [false, false, false, false, false, false, false, false, false, false, false, false]
+        ]
+      },
+      site_2_pau: {
+        meta: { id: "site_2_pau", site: "Site 2 — Pau, France", badge: "Accès restreint", restricted_access: true, region: "Nouvelle-Aquitaine, France", kwp: 6.0, tilt: 25.0, azimuth: 180.0, start_op_year: 2020, current_year: 2026, forecast_years: FORECAST_HORIZON_YEARS, init_age: 5, init_rate: 0.005 }
       },
       site_3_bel_ombre: {
-        meta: {
-          id: "site_3_bel_ombre",
-          site: "Site 3 — Bel Ombre, Maurice",
-          badge: "Accès restreint",
-          restricted_access: true,
-          region: "Savanne, Île Maurice",
-          kwp: 10.0,
-          tilt: 12.0,
-          azimuth: 0.0,
-          start_op_year: 2022,
-          current_year: 2026,
-          forecast_years: 30,
-          init_age: 3,
-          init_rate: 0.005
-        }
+        meta: { id: "site_3_bel_ombre", site: "Site 3 — Bel Ombre, Maurice", badge: "Accès restreint", restricted_access: true, region: "Savanne, Île Maurice", kwp: 10.0, tilt: 12.0, azimuth: 0.0, start_op_year: 2022, current_year: 2026, forecast_years: FORECAST_HORIZON_YEARS, init_age: 3, init_rate: 0.005 }
       },
       site_4_port_louis: {
-        meta: {
-          id: "site_4_port_louis",
-          site: "Site 4 — Port Louis, Maurice",
-          badge: "Accès restreint",
-          restricted_access: true,
-          region: "Port Louis, Île Maurice",
-          kwp: 15.0,
-          tilt: 10.0,
-          azimuth: 0.0,
-          start_op_year: 2021,
-          current_year: 2026,
-          forecast_years: 30,
-          init_age: 4,
-          init_rate: 0.005
-        }
+        meta: { id: "site_4_port_louis", site: "Site 4 — Port Louis, Maurice", badge: "Accès restreint", restricted_access: true, region: "Port Louis, Île Maurice", kwp: 15.0, tilt: 10.0, azimuth: 0.0, start_op_year: 2021, current_year: 2026, forecast_years: FORECAST_HORIZON_YEARS, init_age: 4, init_rate: 0.005 }
       },
       site_5_lausanne: {
-        meta: {
-          id: "site_5_lausanne",
-          site: "Site 5 — Lausanne, Suisse",
-          badge: "Accès restreint",
-          restricted_access: true,
-          region: "Canton de Vaud, Suisse",
-          kwp: 8.0,
-          tilt: 22.0,
-          azimuth: 180.0,
-          start_op_year: 2019,
-          current_year: 2026,
-          forecast_years: 30,
-          init_age: 6,
-          init_rate: 0.005
-        }
+        meta: { id: "site_5_lausanne", site: "Site 5 — Lausanne, Suisse", badge: "Accès restreint", restricted_access: true, region: "Canton de Vaud, Suisse", kwp: 8.0, tilt: 22.0, azimuth: 180.0, start_op_year: 2019, current_year: 2026, forecast_years: FORECAST_HORIZON_YEARS, init_age: 6, init_rate: 0.005 }
       },
       site_6_briancon: {
-        meta: {
-          id: "site_6_briancon",
-          site: "Site 6 — Briançon, France",
-          badge: "Accès restreint",
-          restricted_access: true,
-          region: "Hautes-Alpes, France",
-          kwp: 7.2,
-          tilt: 30.0,
-          azimuth: 180.0,
-          start_op_year: 2018,
-          current_year: 2026,
-          forecast_years: 30,
-          init_age: 7,
-          init_rate: 0.005
-        }
+        meta: { id: "site_6_briancon", site: "Site 6 — Briançon, France", badge: "Accès restreint", restricted_access: true, region: "Hautes-Alpes, France", kwp: 7.2, tilt: 30.0, azimuth: 180.0, start_op_year: 2018, current_year: 2026, forecast_years: FORECAST_HORIZON_YEARS, init_age: 7, init_rate: 0.005 }
+      },
+      site_8_pvcentral2026: {
+        meta: { id: "site_8_pvcentral2026", site: "PVcentral2026 — Maurice", badge: "Accès restreint", restricted_access: true, region: "Île Maurice", kwp: 48.4, tilt: 15.0, azimuth: 0.0, start_op_year: 2026, current_year: 2026, forecast_years: FORECAST_HORIZON_YEARS, init_age: 1, init_rate: 0.005 }
       }
     };
 
@@ -1831,23 +1615,65 @@
       allYears: true
     };
 
-    function getD() {
-      return SITES[state.siteId];
+    function fmtNum(val, decimals = 1) {
+      return Number(val).toLocaleString("fr-FR", {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals
+      });
     }
-
     function fmtInt(n) {
-      return Math.round(n).toLocaleString("fr-FR");
+      return Math.round(Number(n)).toLocaleString("fr-FR");
     }
-
     function fmtSign(val, decimals = 1) {
-      const s = Number(val).toFixed(decimals);
-      return val >= 0 ? `+${s}` : s;
+      const absStr = Math.abs(Number(val)).toLocaleString("fr-FR", {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals
+      });
+      return val >= 0 ? `+${absStr}` : `−${absStr}`;
     }
-
     function fmtCoord(val, posDir, negDir) {
       const hemi = val >= 0 ? posDir : negDir;
-      return `${Math.abs(val).toFixed(2).replace(".", ",")}°${hemi}`;
+      return `${fmtNum(Math.abs(val), 2)}°${hemi}`;
     }
+
+    function extractSiteNumber(key, siteObj) {
+      const label = (siteObj && siteObj.meta && siteObj.meta.site) ? siteObj.meta.site : key;
+      const mLabel = label.match(/Site\s*(\d+)/i);
+      if (mLabel) return parseInt(mLabel[1], 10);
+      const mKey = key.match(/site_(\d+)/i);
+      if (mKey) return parseInt(mKey[1], 10);
+      return Number.MAX_SAFE_INTEGER;
+    }
+
+    function getSortedSiteEntries() {
+      return Object.entries(SITES).sort(([keyA, siteA], [keyB, siteB]) => {
+        const numA = extractSiteNumber(keyA, siteA);
+        const numB = extractSiteNumber(keyB, siteB);
+        if (numA !== numB) return numA - numB;
+        const nameA = (siteA.meta && siteA.meta.site) || keyA;
+        const nameB = (siteB.meta && siteB.meta.site) || keyB;
+        return nameA.localeCompare(nameB, "fr");
+      });
+    }
+
+    function populateSiteSelect() {
+      const selectEl = document.getElementById("siteSelect");
+      const entries = getSortedSiteEntries();
+      selectEl.innerHTML = entries.map(([key, siteObj]) => {
+        const m = siteObj.meta || {};
+        const kwpStr = typeof m.kwp === "number" ? `${fmtNum(m.kwp, 2)} kWc` : "";
+        const detail = m.restricted_access
+          ? `accès restreint${kwpStr ? " • " + kwpStr : ""}`
+          : `${kwpStr}${m.start_op_year && m.current_year ? " • " + m.start_op_year + "–" + m.current_year : ""}`;
+        return `<option value="${key}">${m.site || key}${detail ? " (" + detail + ")" : ""}</option>`;
+      }).join("");
+      if (!SITES[state.siteId] && entries.length > 0) {
+        state.siteId = entries[0][0];
+      }
+      selectEl.value = state.siteId;
+    }
+
+    function getD() { return SITES[state.siteId]; }
 
     function renderHeroSpec() {
       const D = getD();
@@ -1857,8 +1683,8 @@
       badgeEl.textContent = D.meta.badge;
       badgeEl.classList.toggle("is-restricted", isRestricted);
 
-      document.getElementById("specKwp").textContent = `${D.meta.kwp.toFixed(2).replace(".", ",")} kWc`;
-      document.getElementById("specGeom").textContent = `Tilt ${D.meta.tilt}° • Az. ${D.meta.azimuth}°`;
+      document.getElementById("specKwp").textContent = `${fmtNum(D.meta.kwp, 2)} kWc`;
+      document.getElementById("specGeom").textContent = `Tilt ${fmtNum(D.meta.tilt, 0)}° • Az. ${fmtNum(D.meta.azimuth, 0)}°`;
       document.getElementById("specCoords").textContent = isRestricted
         ? `${D.meta.region} (GPS masqué)`
         : `${fmtCoord(D.meta.lat, "N", "S")}, ${fmtCoord(D.meta.lon, "E", "O")} • ${fmtInt(D.meta.alt)} m`;
@@ -1870,41 +1696,18 @@
     function renderKPIs() {
       const D = getD();
       const isRestricted = Boolean(D.meta.restricted_access);
+      const horizon = D.meta.forecast_years || FORECAST_HORIZON_YEARS;
 
       if (isRestricted) {
         const kpis = [
-          {
-            label: "Puissance Crête",
-            val: `${D.meta.kwp.toFixed(2).replace(".", ",")} kWc`,
-            sub: `${D.meta.site.split("—")[0].trim()} • Inclinaison ${D.meta.tilt}° • Azimut ${D.meta.azimuth}°`,
-            restricted: false
-          },
-          {
-            label: "Moyenne Annuelle (Neuf)",
-            val: "Accès restreint",
-            sub: "Productible masqué — Confidentialité client",
-            restricted: true
-          },
-          {
-            label: "Horizon de Suivi",
-            val: `${D.meta.start_op_year}–${D.meta.start_op_year + D.meta.forecast_years}`,
-            sub: `Mise en service : ${D.meta.start_op_year}`,
-            restricted: false
-          },
-          {
-            label: "Cumul Moyen 30 Ans",
-            val: "Accès restreint",
-            sub: "Séries réservées aux comptes habilités",
-            restricted: true
-          }
+          { label: "Puissance Crête", val: `${fmtNum(D.meta.kwp, 2)} kWc`, sub: `${D.meta.site.split("—")[0].trim()} • Inclinaison ${fmtNum(D.meta.tilt, 0)}° • Azimut ${fmtNum(D.meta.azimuth, 0)}°`, restricted: false },
+          { label: "P50 / P75 / P90 (Année 1)", val: "Accès restreint", sub: "Productible masqué — Confidentialité client", restricted: true },
+          { label: "Horizon de Suivi (30 ans)", val: `${D.meta.start_op_year}–${D.meta.start_op_year + horizon - 1}`, sub: `Mise en service : ${D.meta.start_op_year} (30 ans d'exploitation)`, restricted: false },
+          { label: "Cumul P50 (30 ans)", val: "Accès restreint", sub: "Séries réservées aux comptes habilités", restricted: true }
         ];
-
         document.getElementById("kpiGrid").innerHTML = kpis.map((k) => `
           <div class="kpi-card ${k.restricted ? "is-restricted" : ""}">
-            <div class="kpi-top">
-              <span class="kpi-label">${k.label}</span>
-              <span class="kpi-dot" aria-hidden="true"></span>
-            </div>
+            <div class="kpi-top"><span class="kpi-label">${k.label}</span><span class="kpi-dot" aria-hidden="true"></span></div>
             <div class="kpi-val mono">${k.val}</div>
             <div class="kpi-sub">${k.sub}</div>
           </div>
@@ -1912,73 +1715,75 @@
         return;
       }
 
-      const cum30 = D.op_ages.reduce((acc, a) => acc + D.ann_mean * Math.pow(1 - state.rate, a), 0);
+      const st = computeSiteStats(D);
+      const cum30 = D.op_ages.reduce((acc, opYearNum) => acc + st.p50_0 * Math.pow(1 - state.rate, opYearNum - 1), 0);
       const kpis = [
-        {
-          label: "Puissance Crête",
-          val: `${D.meta.kwp.toFixed(2).replace(".", ",")} kWc`,
-          sub: `${D.meta.site.split("—")[0].trim()} • Inclinaison ${D.meta.tilt}° • Azimut ${D.meta.azimuth}°`
-        },
-        {
-          label: "Moyenne Annuelle (Neuf)",
-          val: `${fmtInt(D.ann_mean)} kWh/an`,
-          sub: `Enveloppe [${fmtInt(D.ann_min)} – ${fmtInt(D.ann_max)}] kWh`
-        },
-        {
-          label: "Horizon Couloir 30 Ans",
-          val: `${D.meta.start_op_year}–${D.op_years[D.op_years.length - 1]}`,
-          sub: `${D.meta.forecast_years} ans dès mise en service (${D.meta.start_op_year})`
-        },
-        {
-          label: "Cumul Moyen 30 Ans",
-          val: `${fmtInt(cum30)} kWh`,
-          sub: `Taux annuel simulé : ${(state.rate * 100).toFixed(2)} %/an`
-        }
+        { label: "Puissance Crête", val: `${fmtNum(D.meta.kwp, 2)} kWc`, sub: `${D.meta.site.split("—")[0].trim()} • Tilt ${D.meta.tilt}° • Az. ${D.meta.azimuth}°` },
+        { label: "P50 / P75 / P90 (Année 1)", val: `${fmtInt(st.p50_0)} kWh/an`, sub: `P75 : ${fmtInt(st.p75_0)} • P90 : ${fmtInt(st.p90_0)} kWh/an` },
+        { label: "Rendement Spécifique P50", val: `${fmtInt(st.p50_0 / D.meta.kwp)} kWh/kWc`, sub: `P75 : ${fmtInt(st.p75_0 / D.meta.kwp)} • P90 : ${fmtInt(st.p90_0 / D.meta.kwp)} kWh/kWc` },
+        { label: "Cumul P50 (30 ans)", val: `${fmtInt(cum30)} kWh`, sub: `Horizon ${D.meta.start_op_year}–${D.op_years[D.op_years.length - 1]} • r=${fmtNum(state.rate * 100, 2)} %/an` }
       ];
 
       document.getElementById("kpiGrid").innerHTML = kpis.map((k) => `
         <div class="kpi-card">
-          <div class="kpi-top">
-            <span class="kpi-label">${k.label}</span>
-            <span class="kpi-dot" aria-hidden="true"></span>
-          </div>
+          <div class="kpi-top"><span class="kpi-label">${k.label}</span><span class="kpi-dot" aria-hidden="true"></span></div>
           <div class="kpi-val mono">${k.val}</div>
           <div class="kpi-sub">${k.sub}</div>
         </div>
       `).join("");
     }
 
+    function renderMethodologyNote() {
+      const D = getD();
+      const noteEl = document.getElementById("pMethodologyNote");
+      if (!D || D.meta.restricted_access) {
+        noteEl.innerHTML = `<strong>Incertitudes P50 / P75 / P90 :</strong> données masquées pour ce site en accès restreint.`;
+        return;
+      }
+      const st = computeSiteStats(D);
+      noteEl.innerHTML = `
+        <strong>Paramètres statistiques P50 / P75 / P90 (loi normale, P50 = moyenne) :</strong>
+        σ<sub>météo</sub> = <code>${fmtNum(st.uWeather * 100, 2)} %</code> •
+        σ<sub>satellite</sub> = <code>${fmtNum(st.uSat * 100, 1)} %</code> •
+        σ<sub>modèle</sub> = <code>${fmtNum(st.uMod * 100, 1)} %</code> →
+        <strong>σ<sub>combiné</sub> = <code>${fmtNum(st.uTotal * 100, 2)} %</code></strong>
+        (<em>σ<sub>satellite</sub> et σ<sub>modèle</sub> : hypothèses d'expert à valider</em>).
+      `;
+    }
+
     function computeMetrics(newMin, newMax, factorAge) {
       const D = getD();
       const boxM = document.getElementById("boxMetricsMonth");
       const boxY = document.getElementById("boxMetricsYear");
+      const verdictEl = document.getElementById("verdictBanner");
 
       if (D.meta.restricted_access) {
+        verdictEl.className = "verdict-banner is-neutral";
+        verdictEl.innerHTML = `<span class="verdict-badge">Accès restreint</span><div>Les relevés terrain et diagnostics détaillés de cette centrale sont protégés par un accord de confidentialité client.</div>`;
         boxM.classList.add("is-restricted");
         boxY.classList.add("is-restricted");
-        boxM.innerHTML = `
-          <h4>Métriques Mensuelles — Accès restreint</h4>
-          <div>Indicateurs MBE, RMSE et taux de couverture masqués afin de protéger les données d'exploitation du client.</div>
-        `;
-        boxY.innerHTML = `
-          <h4>Bilans Annuels — Accès restreint</h4>
-          <div>Les écarts annuels entre production mesurée et modèle physique ne sont pas affichés publiquement pour ce site.</div>
-        `;
+        boxM.innerHTML = `<h4>Métriques Mensuelles — Accès restreint</h4><div>Indicateurs MBE, RMSE et taux de couverture masqués afin de protéger les données d'exploitation du client.</div>`;
+        boxY.innerHTML = `<h4>Bilans Annuels &amp; P50/P75/P90 — Accès restreint</h4><div>Les écarts annuels et positions P50 / P75 / P90 ne sont pas affichés publiquement pour ce site.</div>`;
         return;
       }
 
       boxM.classList.remove("is-restricted");
       boxY.classList.remove("is-restricted");
 
-      const obsPts = state.allYears
-        ? D.real_pts
-        : D.real_pts.filter((p) => p.year === state.year);
+      const st = computeSiteStats(D);
+      const allValidPts = D.real_pts.filter((p) => !p.suspect);
+      const obsPts = state.allYears ? allValidPts : allValidPts.filter((p) => p.year === state.year);
+      const suspectCount = (state.allYears ? D.real_pts : D.real_pts.filter((p) => p.year === state.year)).filter((p) => p.suspect).length;
 
-      let htmlM = `<h4>Métriques Mensuelles (${state.allYears ? "Toutes années" : state.year}, n=${obsPts.length} mois)</h4>`;
+      let htmlM = `<h4>Métriques Mensuelles (${state.allYears ? "Toutes années" : state.year}, n=${obsPts.length} mois${suspectCount ? `, ${suspectCount} mois exclu : panne de compteur` : ""})</h4>`;
       if (obsPts.length === 0) {
         htmlM += `<div>Aucune observation mensuelle disponible pour cette sélection.</div>`;
       } else {
-        const errs = obsPts.map((p) => p.y - (D.monthly_mean[p.x] * factorAge));
+        const errs = obsPts.map((p) => {
+          const ptOpYear = state.allYears ? getOpYearNumber(p.year, D.meta.start_op_year) : state.age;
+          const ptFactor = Math.pow(1 - state.rate, ptOpYear - 1);
+          return p.y - (D.monthly_mean[p.x] * ptFactor);
+        });
         const mbe = errs.reduce((a, b) => a + b, 0) / errs.length;
         const rmse = Math.sqrt(errs.reduce((a, b) => a + b * b, 0) / errs.length);
         const meanObs = obsPts.reduce((a, b) => a + b.y, 0) / obsPts.length;
@@ -1988,16 +1793,23 @@
         const bandPct = Math.round((inBand / obsPts.length) * 100);
 
         htmlM += `
-          <div class="mono">• <strong>MBE</strong> : ${fmtSign(mbe, 1)} kWh (${fmtSign(mbePct, 1)} %)</div>
-          <div class="mono">• <strong>RMSE</strong> : ${rmse.toFixed(1)} kWh (${nrmsePct.toFixed(1)} %)</div>
+          <div class="mono">• <strong>MBE</strong> (biais moyen) : ${fmtSign(mbe, 1)} kWh (${fmtSign(mbePct, 1)} %)</div>
+          <div class="mono">• <strong>RMSE</strong> (écart quadratique) : ${fmtNum(rmse, 1)} kWh (${fmtNum(nrmsePct, 1)} %)</div>
           <div class="mono">• <strong>Couloir [Min, Max]</strong> : ${bandPct} % des points (${inBand}/${obsPts.length})</div>
+          <div class="metric-caption">${state.allYears ? "Écarts MBE/RMSE évalués à l'année d'exploitation réelle de chaque mois ; bande tracée pour l'année d'exploitation " + state.age + "." : "Écarts évalués par rapport au modèle ajusté à l'année d'exploitation " + state.age + "."}</div>
         `;
       }
       boxM.innerHTML = htmlM;
 
+      const suspectYears = new Set(D.real_pts.filter((p) => p.suspect).map((p) => p.year));
       const compIdx = [];
       for (let i = 0; i < D.real_years.length; i++) {
-        if (D.real_months_count[i] === 12 && D.real_years[i] >= D.meta.start_op_year && D.real_annual[i] !== null) {
+        if (
+          D.real_months_count[i] === 12 &&
+          D.real_years[i] >= D.meta.start_op_year &&
+          D.real_annual[i] !== null &&
+          !suspectYears.has(D.real_years[i])
+        ) {
           compIdx.push(i);
         }
       }
@@ -2005,45 +1817,86 @@
       let htmlY = "";
       if (state.allYears) {
         if (compIdx.length === 0) {
-          htmlY = `<h4>Métriques Annuelles Complètes (12m)</h4><div>Aucune année complète (12 mois) enregistrée à ce jour.</div>`;
+          htmlY = `<h4>Métriques Annuelles &amp; P90</h4><div>Aucune année complète (12 mois) enregistrée à ce jour.</div>`;
+          verdictEl.className = "verdict-banner";
+          verdictEl.innerHTML = `<span class="verdict-badge">En cours de suivi</span><div><strong>Lecture simple :</strong> les relevés mensuels disponibles sont confrontés au modèle climatique, mais aucune année civile complète (12 mois valides) n'est encore clôturée.</div>`;
         } else {
           const errsA = compIdx.map((i) => {
-            const ageY = Math.max(0, D.real_years[i] - D.meta.start_op_year);
-            return D.real_annual[i] - (D.ann_mean * Math.pow(1 - state.rate, ageY));
+            const opYearNum = getOpYearNumber(D.real_years[i], D.meta.start_op_year);
+            return D.real_annual[i] - (D.ann_mean * Math.pow(1 - state.rate, opYearNum - 1));
           });
           const mbeA = errsA.reduce((a, b) => a + b, 0) / errsA.length;
           const rmseA = Math.sqrt(errsA.reduce((a, b) => a + b * b, 0) / errsA.length);
           const meanObsA = compIdx.reduce((a, i) => a + D.real_annual[i], 0) / compIdx.length;
+          const mbeAPct = (mbeA / meanObsA) * 100;
+          const nBelowP90 = compIdx.filter((i) => {
+            const opYearNum = getOpYearNumber(D.real_years[i], D.meta.start_op_year);
+            const p90Y = st.p90_0 * Math.pow(1 - state.rate, opYearNum - 1);
+            return D.real_annual[i] < p90Y;
+          }).length;
+
           htmlY = `
             <h4>Métriques Annuelles Complètes (12m, n=${compIdx.length} ans)</h4>
-            <div class="mono">• <strong>MBE annuel</strong> : ${fmtSign(mbeA, 0)} kWh (${fmtSign((mbeA / meanObsA) * 100, 1)} %)</div>
-            <div class="mono">• <strong>RMSE annuel</strong> : ${Math.round(rmseA)} kWh (${((rmseA / meanObsA) * 100).toFixed(1)} %)</div>
+            <div class="mono">• <strong>MBE annuel</strong> : ${fmtSign(mbeA, 0)} kWh (${fmtSign(mbeAPct, 1)} %)</div>
+            <div class="mono">• <strong>RMSE annuel</strong> : ${Math.round(rmseA)} kWh (${fmtNum((rmseA / meanObsA) * 100, 1)} %)</div>
+            <div class="mono">• <strong>Sous seuil P90</strong> : ${nBelowP90}/${compIdx.length} année(s) complète(s)</div>
+            <div class="metric-caption">Seules les années civiles de 12 mois valides sont incluses dans le bilan annuel complet.</div>
           `;
+
+          if (nBelowP90 === 0) {
+            verdictEl.className = "verdict-banner";
+            verdictEl.innerHTML = `<span class="verdict-badge">Performance conforme</span><div><strong>Synthèse du suivi (${compIdx.length} année(s) complète(s)) :</strong> la production annuelle mesurée reste supérieure au seuil sécurisé <strong>P90</strong> sur l'ensemble des années complètes (biais moyen annuel de <strong>${fmtSign(mbeAPct, 1)} %</strong> pour <code>r = ${fmtNum(state.rate * 100, 2)} %/an</code>).</div>`;
+          } else {
+            verdictEl.className = "verdict-banner is-warn";
+            verdictEl.innerHTML = `<span class="verdict-badge">Écart détecté</span><div><strong>Synthèse du suivi (${compIdx.length} année(s) complète(s)) :</strong> <strong>${nBelowP90}/${compIdx.length} année(s)</strong> se situent sous le seuil sécurisé <strong>P90</strong> (biais moyen annuel de <strong>${fmtSign(mbeAPct, 1)} %</strong> pour <code>r = ${fmtNum(state.rate * 100, 2)} %/an</code>). Cela suggère des pertes d'exploitation (encrassement, ombrage, disponibilité) ou un vieillissement supérieur au taux paramétré.</div>`;
+          }
         }
       } else {
         const idxY = D.real_years.indexOf(state.year);
-        const ageY = Math.max(0, state.year - D.meta.start_op_year);
-        const degY = Math.pow(1 - state.rate, ageY);
+        const opYearNum = getOpYearNumber(state.year, D.meta.start_op_year);
+        const degY = Math.pow(1 - state.rate, opYearNum - 1);
         if (idxY >= 0 && D.real_annual[idxY] !== null) {
           const obsVal = D.real_annual[idxY];
           const nM = D.real_months_count[idxY];
+          let shareM = 1.0;
           let modRef = D.ann_mean * degY;
           if (nM < 12) {
             const maskM = D.real_matrix_mask[idxY];
+            const sumAllM = D.monthly_mean.reduce((a, b) => a + b, 0);
             let sumM = 0;
             for (let m = 0; m < 12; m++) {
               if (maskM[m]) sumM += D.monthly_mean[m];
             }
+            shareM = sumAllM !== 0 ? sumM / sumAllM : nM / 12.0;
             modRef = sumM * degY;
           }
+          const p50Y = st.p50_0 * degY * shareM;
+          const p75Y = st.p75_0 * degY * shareM;
+          const p90Y = st.p90_0 * degY * shareM;
+          const posRaw = getPPosition(obsVal, p50Y, p75Y, p90Y);
+          const posStr = posRaw + (nM < 12 ? " (partiel)" : "");
           const diff = obsVal - modRef;
+          const diffPct = modRef !== 0 ? (diff / modRef) * 100 : 0;
+
           htmlY = `
-            <h4>Bilan Annuel ${state.year} (${nM} mois, âge ${ageY} ans)</h4>
-            <div class="mono">• <strong>Réel</strong> : ${fmtInt(obsVal)} kWh • <strong>Modèle</strong> : ${fmtInt(modRef)} kWh</div>
-            <div class="mono">• <strong>Écart</strong> : ${fmtSign(diff, 0)} kWh (${fmtSign((diff / modRef) * 100, 1)} %)</div>
+            <h4>Bilan Annuel ${state.year} (${nM} mois, année d'exploitation ${opYearNum})</h4>
+            <div class="mono">• <strong>Réel</strong> : ${fmtInt(obsVal)} kWh • <strong>P50</strong> : ${fmtInt(p50Y)} kWh (${fmtSign(diff, 0)} kWh / ${fmtSign(diffPct, 1)} %)</div>
+            <div class="mono">• <strong>P75 / P90</strong> : ${fmtInt(p75Y)} / ${fmtInt(p90Y)} kWh</div>
+            <div class="mono">• <strong>Position statistique</strong> : ${posStr}</div>
+            <div class="metric-caption">${nM < 12 ? "Année partielle : seuils P50/P75/P90 proratisés sur les " + nM + " mois disponibles." : "Année complète de 12 mois comparée aux seuils P50/P75/P90 à l'année d'exploitation " + opYearNum + "."}</div>
           `;
+
+          if (posRaw === "< P90") {
+            verdictEl.className = "verdict-banner is-warn";
+            verdictEl.innerHTML = `<span class="verdict-badge">Sous P90</span><div><strong>Diagnostic ${state.year} (année d'exploitation ${opYearNum}) :</strong> la production mesurée (${fmtInt(obsVal)} kWh, soit <strong>${fmtSign(diffPct, 1)} %</strong> vs P50) est inférieure au seuil <strong>P90</strong> (${fmtInt(p90Y)} kWh). Un écart de cette ampleur dépasse la seule variabilité météo normale.</div>`;
+          } else {
+            verdictEl.className = "verdict-banner";
+            verdictEl.innerHTML = `<span class="verdict-badge">Dans la norme (${posRaw})</span><div><strong>Diagnostic ${state.year} (année d'exploitation ${opYearNum}) :</strong> la production mesurée (${fmtInt(obsVal)} kWh, soit <strong>${fmtSign(diffPct, 1)} %</strong> vs P50) se situe au-dessus du seuil sécurisé <strong>P90</strong> (${fmtInt(p90Y)} kWh), en cohérence avec la modélisation physique.</div>`;
+          }
         } else {
           htmlY = `<h4>Bilan Annuel ${state.year}</h4><div>Aucune donnée réelle disponible.</div>`;
+          verdictEl.className = "verdict-banner is-neutral";
+          verdictEl.innerHTML = `<span class="verdict-badge">Données absentes</span><div>Aucun relevé d'exploitation n'est enregistré pour l'année ${state.year}.</div>`;
         }
       }
       boxY.innerHTML = htmlY;
@@ -2067,31 +1920,66 @@
       tableScrollWrap.style.display = "block";
       restrictedNotice.style.display = "none";
 
+      const st = computeSiteStats(D);
       const sumMeanMonth = D.monthly_mean.reduce((a, b) => a + b, 0);
       let cum = 0;
       let rows = "";
 
       for (let i = 0; i < D.op_ages.length; i++) {
-        const age = D.op_ages[i];
+        const opYearNum = D.op_ages[i];
         const yr = D.op_years[i];
-        const f = Math.pow(1 - state.rate, age);
+        const f = Math.pow(1 - state.rate, opYearNum - 1);
         const minV = D.ann_min * f;
-        const meanV = D.ann_mean * f;
+        const p90V = st.p90_0 * f;
+        const p75V = st.p75_0 * f;
+        const p50V = st.p50_0 * f;
         const maxV = D.ann_max * f;
-        cum += meanV;
+        cum += p50V;
 
         let realCell = "—";
-        let clsCell = "";
+        let posCell = "—";
+        let clsReal = "";
+        let clsPos = "";
         const rIdx = D.real_years.indexOf(yr);
 
         if (rIdx >= 0 && D.real_annual[rIdx] !== null) {
           const obsV = D.real_annual[rIdx];
           const nM = D.real_months_count[rIdx];
-          if (nM === 12) {
+          const yearSuspectPts = D.real_pts.filter((p) => p.year === yr && p.suspect);
+          if (nM === 12 && yearSuspectPts.length === 0) {
             realCell = fmtInt(obsV);
-            if (obsV >= minV && obsV <= maxV) clsCell = "st-in";
-            else if (obsV < minV) clsCell = "st-below";
-            else clsCell = "st-above";
+            if (obsV >= minV && obsV <= maxV) clsReal = "st-in";
+            else if (obsV < minV) clsReal = "st-below";
+            else clsReal = "st-above";
+
+            const pPos = getPPosition(obsV, p50V, p75V, p90V);
+            posCell = pPos;
+            if (pPos === "< P90") clsPos = "st-below";
+            else if (pPos === "P90–P75") clsPos = "st-mid";
+            else clsPos = "st-in";
+          } else if (yearSuspectPts.length > 0) {
+            const suspectSum = yearSuspectPts.reduce((acc, p) => acc + p.y, 0);
+            const cleanObsV = obsV - suspectSum;
+            const validM = nM - yearSuspectPts.length;
+            const maskM = D.real_matrix_mask[rIdx];
+            let sumM = 0;
+            for (let m = 0; m < 12; m++) {
+              const isSuspectMonth = yearSuspectPts.some((sp) => sp.x === m);
+              if (maskM[m] && !isSuspectMonth) sumM += D.monthly_mean[m];
+            }
+            const share = sumMeanMonth !== 0 ? sumM / sumMeanMonth : validM / 12.0;
+            const minP = minV * share;
+            const maxP = maxV * share;
+            realCell = `${fmtInt(cleanObsV)} (${validM}m valides, panne de compteur exclue)`;
+            if (cleanObsV >= minP && cleanObsV <= maxP) clsReal = "st-in";
+            else if (cleanObsV < minP) clsReal = "st-below";
+            else clsReal = "st-above";
+
+            const pPos = getPPosition(cleanObsV, p50V * share, p75V * share, p90V * share);
+            posCell = `${pPos} (partiel)`;
+            if (pPos === "< P90") clsPos = "st-below";
+            else if (pPos === "P90–P75") clsPos = "st-mid";
+            else clsPos = "st-in";
           } else {
             const maskM = D.real_matrix_mask[rIdx];
             let sumM = 0;
@@ -2102,22 +1990,31 @@
             const minP = minV * share;
             const maxP = maxV * share;
             realCell = `${fmtInt(obsV)} (${nM}m)`;
-            if (obsV >= minP && obsV <= maxP) clsCell = "st-in";
-            else if (obsV < minP) clsCell = "st-below";
-            else clsCell = "st-above";
+            if (obsV >= minP && obsV <= maxP) clsReal = "st-in";
+            else if (obsV < minP) clsReal = "st-below";
+            else clsReal = "st-above";
+
+            const pPos = getPPosition(obsV, p50V * share, p75V * share, p90V * share);
+            posCell = `${pPos} (partiel)`;
+            if (pPos === "< P90") clsPos = "st-below";
+            else if (pPos === "P90–P75") clsPos = "st-mid";
+            else clsPos = "st-in";
           }
         }
 
-        const trClass = (age === 10 || age === 20 || age === 30) ? ` class="milestone"` : "";
+        const trClass = (opYearNum === 10 || opYearNum === 20 || opYearNum === 30) ? ` class="milestone"` : "";
         rows += `
           <tr${trClass}>
-            <td>${age}</td>
+            <td>${opYearNum}</td>
             <td>${yr}</td>
-            <td>${minV.toFixed(1)}</td>
-            <td>${meanV.toFixed(1)}</td>
-            <td>${maxV.toFixed(1)}</td>
+            <td>${fmtNum(minV, 1)}</td>
+            <td>${fmtNum(p90V, 1)}</td>
+            <td>${fmtNum(p75V, 1)}</td>
+            <td>${fmtNum(p50V, 1)}</td>
+            <td>${fmtNum(maxV, 1)}</td>
             <td>${fmtInt(cum)}</td>
-            <td class="${clsCell}">${realCell}</td>
+            <td class="${clsReal}">${realCell}</td>
+            <td class="${clsPos}">${posCell}</td>
           </tr>
         `;
       }
@@ -2137,7 +2034,6 @@
       frameYear.classList.toggle("is-restricted", isRestricted);
 
       if (isRestricted) {
-        // Suppression complète des graphiques Plotly pour ne conserver aucune donnée dans le DOM
         if (window.Plotly) {
           Plotly.purge(chartMonthEl);
           Plotly.purge(chartYearEl);
@@ -2146,85 +2042,67 @@
         chartYearEl.innerHTML = "";
 
         renderHeroSpec();
+        renderMethodologyNote();
         computeMetrics(null, null, 1);
         renderTable();
         renderKPIs();
         return;
       }
 
-      const factorAge = Math.pow(1 - state.rate, state.age);
+      const st = computeSiteStats(D);
+      const factorAge = Math.pow(1 - state.rate, state.age - 1);
       const newMin = D.monthly_min.map((v) => v * factorAge);
       const newMean = D.monthly_mean.map((v) => v * factorAge);
       const newMax = D.monthly_max.map((v) => v * factorAge);
 
-      const focusPts = state.allYears
-        ? D.real_pts
-        : D.real_pts.filter((p) => p.year === state.year);
-      const bgPts = state.allYears
-        ? []
-        : D.real_pts.filter((p) => p.year !== state.year);
+      const suspectNoteEl = document.getElementById("suspectDataNote");
+      const allSuspectPts = D.real_pts.filter((p) => p.suspect);
+      if (allSuspectPts.length > 0) {
+        suspectNoteEl.classList.add("is-visible");
+        suspectNoteEl.innerHTML = `<strong>Note qualité des données :</strong> le point de <strong>Juin 2024 (35,5 kWh)</strong> sur le site PVcentral2016 correspond à une <em>panne de compteur</em> : ce n'est pas une production mesurée. Il est affiché en gris, exclu des statistiques (MBE, RMSE, couloir, positions P90) et du total annuel ; 2024 est traitée comme année partielle (11 mois valides). Aucune estimation de remplacement n'est appliquée.`;
+      } else {
+        suspectNoteEl.classList.remove("is-visible");
+        suspectNoteEl.innerHTML = "";
+      }
+
+      const suspectPts = (state.allYears ? D.real_pts : D.real_pts.filter((p) => p.year === state.year)).filter((p) => p.suspect);
+      const focusPts = (state.allYears ? D.real_pts : D.real_pts.filter((p) => p.year === state.year)).filter((p) => !p.suspect);
+      const bgPts = state.allYears ? [] : D.real_pts.filter((p) => p.year !== state.year && !p.suspect);
 
       const inPts = focusPts.filter((p) => p.y >= newMin[p.x] && p.y <= newMax[p.x]);
       const outPts = focusPts.filter((p) => p.y < newMin[p.x] || p.y > newMax[p.x]);
 
       const monthTraces = [
-        {
-          x: D.months, y: D.monthly_max, type: "scatter", mode: "lines",
-          line: { width: 0 }, showlegend: false, hoverinfo: "skip"
-        },
-        {
-          x: D.months, y: D.monthly_min, type: "scatter", mode: "lines",
-          fill: "tonexty", fillcolor: "rgba(37, 117, 212, 0.14)",
-          line: { width: 0 }, name: "Référence Min–Max"
-        },
-        {
-          x: D.months, y: D.monthly_mean, type: "scatter", mode: "lines+markers",
-          error_y: { type: "data", array: D.monthly_std, visible: true, thickness: 1.2, width: 3 },
-          line: { color: "#1d63b8", width: 2.2 }, marker: { size: 5.5 },
-          name: "Référence (Moy ± SD)"
-        },
-        {
-          x: D.months, y: newMax, type: "scatter", mode: "lines",
-          line: { width: 0 }, showlegend: false, hoverinfo: "skip"
-        },
-        {
-          x: D.months, y: newMin, type: "scatter", mode: "lines",
-          fill: "tonexty", fillcolor: "rgba(217, 119, 6, 0.16)",
-          line: { width: 0 }, name: `Enveloppe ajustée Min–Max (${state.age}a)`
-        },
-        {
-          x: D.months, y: newMean, type: "scatter", mode: "lines",
-          line: { color: "#d97706", width: 2.3, dash: "dash" },
-          name: `Modèle ajusté Moy (${state.age}a)`
-        },
-        {
-          x: bgPts.map((p) => D.months[p.x]), y: bgPts.map((p) => p.y),
-          mode: "markers", marker: { color: "#94a3b8", size: 6, opacity: 0.45 },
-          name: "Autres années"
-        },
-        {
-          x: inPts.map((p) => D.months[p.x]), y: inPts.map((p) => p.y),
-          mode: "markers", marker: { color: "#0d9488", size: 8, line: { color: "#0f172a", width: 0.8 } },
-          name: "Réel (dans bande)"
-        },
-        {
-          x: outPts.map((p) => D.months[p.x]), y: outPts.map((p) => p.y),
-          mode: "markers", marker: { color: "#dc2626", size: 9, symbol: "triangle-up", line: { color: "#0f172a", width: 0.8 } },
-          name: "Réel (hors bande)"
-        }
+        { x: D.months, y: D.monthly_max, type: "scatter", mode: "lines", line: { width: 0 }, showlegend: false, hoverinfo: "skip" },
+        { x: D.months, y: D.monthly_min, type: "scatter", mode: "lines", fill: "tonexty", fillcolor: "rgba(37, 117, 212, 0.14)", line: { width: 0 }, name: "Réf. neuve Min–Max" },
+        { x: D.months, y: D.monthly_mean, type: "scatter", mode: "lines+markers", error_y: { type: "data", array: D.monthly_std, visible: true, thickness: 1.2, width: 3 }, line: { color: "#1d63b8", width: 2.2 }, marker: { size: 5.5 }, name: "Réf. neuve (Moy ± SD)" },
+        { x: D.months, y: newMax, type: "scatter", mode: "lines", line: { width: 0 }, showlegend: false, hoverinfo: "skip" },
+        { x: D.months, y: newMin, type: "scatter", mode: "lines", fill: "tonexty", fillcolor: "rgba(217, 119, 6, 0.16)", line: { width: 0 }, name: `Enveloppe Min–Max (An ${state.age})` },
+        { x: D.months, y: newMean, type: "scatter", mode: "lines", line: { color: "#d97706", width: 2.3, dash: "dash" }, name: `Modèle Moy (An ${state.age})` },
+        { x: bgPts.map((p) => D.months[p.x]), y: bgPts.map((p) => p.y), mode: "markers", marker: { color: "#94a3b8", size: 6, opacity: 0.45 }, name: "Autres années" },
+        { x: inPts.map((p) => D.months[p.x]), y: inPts.map((p) => p.y), mode: "markers", marker: { color: "#0d9488", size: 8, line: { color: "#0f172a", width: 0.8 } }, name: "Réel (dans bande)" },
+        { x: outPts.map((p) => D.months[p.x]), y: outPts.map((p) => p.y), mode: "markers", marker: { color: "#dc2626", size: 9, symbol: "triangle-up", line: { color: "#0f172a", width: 0.8 } }, name: "Réel (hors bande)" },
+        { x: suspectPts.map((p) => D.months[p.x]), y: suspectPts.map((p) => p.y), mode: "markers", marker: { color: "#9ca3af", size: 9, symbol: "x", line: { color: "#4b5563", width: 1.2 } }, name: "Panne de compteur (exclu)", hovertemplate: "%{x} %{y:,.1f} kWh (panne de compteur, exclu des stats)<extra></extra>" }
       ];
 
-      const factorsOp = D.op_ages.map((a) => Math.pow(1 - state.rate, a));
+      const factorsOp = D.op_ages.map((opYearNum) => Math.pow(1 - state.rate, opYearNum - 1));
       const annMinOp = factorsOp.map((f) => D.ann_min * f);
-      const annMeanOp = factorsOp.map((f) => D.ann_mean * f);
+      const annMeanOp = factorsOp.map((f) => st.p50_0 * f);
+      const annP75Op = factorsOp.map((f) => st.p75_0 * f);
+      const annP90Op = factorsOp.map((f) => st.p90_0 * f);
       const annMaxOp = factorsOp.map((f) => D.ann_max * f);
 
+      const suspectYearsSet = new Set(allSuspectPts.map((p) => p.year));
       const compYears = [], compVals = [], partYears = [], partVals = [];
       for (let i = 0; i < D.real_years.length; i++) {
         if (D.real_annual[i] !== null) {
-          if (D.real_months_count[i] === 12) {
+          if (D.real_months_count[i] === 12 && !suspectYearsSet.has(D.real_years[i])) {
             compYears.push(D.real_years[i]);
             compVals.push(D.real_annual[i]);
+          } else if (suspectYearsSet.has(D.real_years[i])) {
+            const spSum = allSuspectPts.filter((p) => p.year === D.real_years[i]).reduce((acc, p) => acc + p.y, 0);
+            partYears.push(D.real_years[i]);
+            partVals.push(Number((D.real_annual[i] - spSum).toFixed(3)));
           } else {
             partYears.push(D.real_years[i]);
             partVals.push(D.real_annual[i]);
@@ -2233,60 +2111,52 @@
       }
 
       const yearTraces = [
-        {
-          x: D.op_years, y: annMaxOp, type: "scatter", mode: "lines",
-          line: { width: 0 }, showlegend: false, hoverinfo: "skip"
-        },
-        {
-          x: D.op_years, y: annMinOp, type: "scatter", mode: "lines",
-          fill: "tonexty", fillcolor: "rgba(217, 119, 6, 0.15)",
-          line: { width: 0 }, name: `Couloir (${D.meta.start_op_year}–${D.op_years[D.op_years.length - 1]})`
-        },
-        {
-          x: D.op_years, y: annMeanOp, type: "scatter", mode: "lines",
-          line: { color: "#d97706", width: 2.3, dash: "dash" },
-          name: `Moyenne (${(state.rate * 100).toFixed(2)} %/an)`
-        },
-        {
-          x: compYears, y: compVals, type: "scatter", mode: "lines+markers",
-          line: { color: "#0d9488", width: 2.2 }, marker: { size: 6.5 },
-          name: "Réel annuel (12m)"
-        },
-        {
-          x: partYears, y: partVals, type: "scatter", mode: "markers",
-          marker: { color: "#2575d4", size: 9, symbol: "diamond" },
-          name: "Réel partiel"
-        }
+        { x: D.op_years, y: annMaxOp, type: "scatter", mode: "lines", line: { width: 0 }, showlegend: false, hoverinfo: "skip" },
+        { x: D.op_years, y: annMinOp, type: "scatter", mode: "lines", fill: "tonexty", fillcolor: "rgba(217, 119, 6, 0.14)", line: { width: 0 }, name: `Couloir Min–Max (${D.meta.start_op_year}–${D.op_years[D.op_years.length - 1]})` },
+        { x: D.op_years, y: annMeanOp, type: "scatter", mode: "lines", line: { color: "#d97706", width: 2.3, dash: "dash" }, name: `P50 / Moyenne (${fmtNum(state.rate * 100, 2)} %/an)` },
+        { x: D.op_years, y: annP75Op, type: "scatter", mode: "lines", line: { color: "#2575d4", width: 2.0, dash: "dot" }, name: `P75 combiné (σ=${fmtNum(st.uTotal * 100, 1)} %)` },
+        { x: D.op_years, y: annP90Op, type: "scatter", mode: "lines", line: { color: "#6d28d9", width: 2.0, dash: "dashdot" }, name: `P90 combiné (σ=${fmtNum(st.uTotal * 100, 1)} %)` },
+        { x: compYears, y: compVals, type: "scatter", mode: "lines+markers", line: { color: "#0d9488", width: 2.2 }, marker: { size: 6.5 }, name: "Réel annuel (12m)" },
+        { x: partYears, y: partVals, type: "scatter", mode: "markers", marker: { color: "#0f172a", size: 9, symbol: "diamond" }, name: "Réel partiel / ajusté" }
       ];
 
-      Plotly.react("chartMonth", monthTraces, {
-        title: state.allYears
-          ? `Profil Mensuel — Toutes années (Âge=${state.age}a)`
-          : `Profil Mensuel — Année ${state.year} (Âge=${state.age}a)`,
-        font: { family: "Inter, sans-serif", color: "#0f172a" },
-        xaxis: { title: "Mois" },
-        yaxis: { title: "Énergie AC (kWh)" },
-        legend: { orientation: "h", y: -0.24 },
-        margin: { l: 56, r: 20, t: 48, b: 100 },
-        paper_bgcolor: "#ffffff",
-        plot_bgcolor: "#ffffff"
-      }, { responsive: true });
-
-      Plotly.react("chartYear", yearTraces, {
-        title: `Couloir Annuel (${D.meta.start_op_year}–${D.op_years[D.op_years.length - 1]}, 30 ans)`,
-        font: { family: "Inter, sans-serif", color: "#0f172a" },
-        xaxis: { title: "Année", range: [D.meta.start_op_year - 0.5, D.op_years[D.op_years.length - 1] + 0.8] },
-        yaxis: { title: "Énergie Annuelle AC (kWh)" },
-        legend: { orientation: "h", y: -0.24 },
-        margin: { l: 62, r: 20, t: 48, b: 100 },
-        paper_bgcolor: "#ffffff",
-        plot_bgcolor: "#ffffff"
-      }, { responsive: true });
-
       renderHeroSpec();
+      renderMethodologyNote();
       computeMetrics(newMin, newMax, factorAge);
       renderTable();
       renderKPIs();
+
+      if (window.Plotly && typeof Plotly.react === "function") {
+        try {
+          Plotly.react("chartMonth", monthTraces, {
+            title: { text: state.allYears ? `Profil Mensuel — Toutes années (an ${state.age})` : `Profil Mensuel — Année ${state.year} (an ${state.age})`, y: 0.96, yanchor: "top" },
+            font: { family: "Inter, sans-serif", color: "#0f172a" }, separators: ", ",
+            xaxis: { title: "Mois" },
+            yaxis: { title: "Énergie AC (kWh)" },
+            legend: { orientation: "h", y: -0.28, yanchor: "top" },
+            margin: { l: 58, r: 22, t: 56, b: 145 },
+            paper_bgcolor: "#ffffff",
+            plot_bgcolor: "#ffffff"
+          }, { responsive: true });
+
+          Plotly.react("chartYear", yearTraces, {
+            title: { text: `Couloir Annuel & P50/P75/P90 (${D.meta.start_op_year}–${D.op_years[D.op_years.length - 1]}, 30 ans)`, y: 0.96, yanchor: "top" },
+            font: { family: "Inter, sans-serif", color: "#0f172a" }, separators: ", ",
+            xaxis: { title: "Année", range: [D.meta.start_op_year - 0.5, D.op_years[D.op_years.length - 1] + 0.8] },
+            yaxis: { title: "Énergie Annuelle AC (kWh)" },
+            legend: { orientation: "h", y: -0.28, yanchor: "top" },
+            margin: { l: 64, r: 22, t: 56, b: 145 },
+            paper_bgcolor: "#ffffff",
+            plot_bgcolor: "#ffffff"
+          }, { responsive: true });
+        } catch (err) {
+          chartMonthEl.innerHTML = `<div style="padding:24px;text-align:center;color:#475569;"><strong>Graphique indisponible :</strong> rendu Plotly interrompu. Les indicateurs, métriques et tableaux restent accessibles ci-dessous.</div>`;
+          chartYearEl.innerHTML = `<div style="padding:24px;text-align:center;color:#475569;"><strong>Graphique indisponible :</strong> rendu Plotly interrompu. Les indicateurs, métriques et tableaux restent accessibles ci-dessous.</div>`;
+        }
+      } else {
+        chartMonthEl.innerHTML = `<div style="padding:24px;text-align:center;color:#475569;"><strong>Bibliothèque Plotly non chargée :</strong> affichage graphique indisponible hors ligne ou CDN bloqué. Les KPI, métriques et la table 30 ans restent affichées.</div>`;
+        chartYearEl.innerHTML = `<div style="padding:24px;text-align:center;color:#475569;"><strong>Bibliothèque Plotly non chargée :</strong> affichage graphique indisponible hors ligne ou CDN bloqué. Les KPI, métriques et la table 30 ans restent affichées.</div>`;
+      }
     }
 
     const controlsPanel = document.getElementById("controlsPanel");
@@ -2324,15 +2194,14 @@
         document.getElementById("lblRate").textContent = "Verrouillé";
         document.getElementById("lblYear").textContent = "Verrouillé";
       } else {
-        document.getElementById("lblAge").textContent = `${state.age} ans`;
-        document.getElementById("lblRate").textContent = `${(state.rate * 100).toFixed(2)} %/an`;
+        document.getElementById("lblAge").textContent = `Année ${state.age}`;
+        document.getElementById("lblRate").textContent = `${fmtNum(state.rate * 100, 2)} %/an`;
         document.getElementById("lblYear").textContent = state.allYears ? "Toutes" : `${state.year}`;
       }
 
       btnAll.classList.toggle("active", state.allYears);
-      if (siteSelect.value !== state.siteId) {
-        siteSelect.value = state.siteId;
-      }
+      if (siteSelect.value !== state.siteId) siteSelect.value = state.siteId;
+
       if (isRestricted) {
         siteModeBadge.textContent = "Accès restreint • Confidentialité";
         siteModeBadge.className = "site-mode-badge is-restricted";
@@ -2346,7 +2215,7 @@
       if (!SITES[newSiteId]) return;
       const D = SITES[newSiteId];
       state.siteId = newSiteId;
-      state.age = D.meta.init_age;
+      state.age = Math.max(1, Math.min(FORECAST_HORIZON_YEARS, D.meta.init_age || 1));
       state.rate = D.meta.init_rate;
       state.year = D.meta.start_op_year;
       state.allYears = true;
@@ -2379,9 +2248,9 @@
       if (D.meta.restricted_access) return;
       state.year = parseInt(rngYear.value, 10);
       state.allYears = false;
-      const syncedAge = Math.max(0, Math.min(30, state.year - D.meta.start_op_year));
-      state.age = syncedAge;
-      rngAge.value = syncedAge;
+      const syncedOpYear = getOpYearNumber(state.year, D.meta.start_op_year);
+      state.age = syncedOpYear;
+      rngAge.value = syncedOpYear;
       syncLabels();
       updateCharts();
     });
@@ -2396,7 +2265,7 @@
     btnReset.addEventListener("click", () => {
       const D = getD();
       if (D.meta.restricted_access) return;
-      state.age = D.meta.init_age;
+      state.age = Math.max(1, Math.min(FORECAST_HORIZON_YEARS, D.meta.init_age || 1));
       state.rate = D.meta.init_rate;
       state.year = D.meta.start_op_year;
       state.allYears = true;
@@ -2407,6 +2276,7 @@
       updateCharts();
     });
 
+    populateSiteSelect();
     syncYearSliderBounds();
     syncLabels();
     updateCharts();
