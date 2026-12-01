@@ -671,6 +671,66 @@
     .restricted-placeholder { display: none; max-width: 400px; text-align: center; background: rgba(255, 255, 255, 0.94); border: 1px solid #cbd5e1; border-radius: var(--radius-lg); padding: 26px 24px; }
     .plot-frame.is-restricted .restricted-placeholder { display: flex; flex-direction: column; align-items: center; gap: 10px; }
 
+    .plot-frame.is-wip {
+      background: repeating-linear-gradient(-45deg, #fffbeb, #fffbeb 12px, #fef3c7 12px, #fef3c7 24px);
+      border: 1.5px solid #fcd34d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+    }
+    .plot-frame.is-wip .plot-canvas { display: none; }
+    .wip-placeholder {
+      display: none;
+      max-width: 400px;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid #fcd34d;
+      border-radius: var(--radius-lg);
+      padding: 26px 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    .plot-frame.is-wip .wip-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .wip-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--solar-soft);
+      color: var(--solar-amber-dark);
+      display: grid;
+      place-items: center;
+    }
+    .wip-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #92400e;
+      background: #fef3c7;
+      border: 1px solid #fcd34d;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .wip-title {
+      margin: 2px 0 0;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--navy-900);
+    }
+    .wip-desc {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+
     .restricted-icon { width: 48px; height: 48px; border-radius: 12px; background: #e2e8f0; color: #334155; display: grid; place-items: center; }
     .restricted-tag { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #475569; background: #f1f5f9; border: 1px solid #cbd5e1; padding: 3px 10px; border-radius: 999px; }
     .restricted-title { margin: 2px 0 0; font-family: "Plus Jakarta Sans", sans-serif; font-size: 1.05rem; font-weight: 700; color: #1e293b; }
@@ -1080,6 +1140,18 @@
                   Conformément aux engagements de confidentialité de NovaKnowledge.int, les courbes mensuelles de production et les relevés d'exploitation de ce site client sont masqués.
                 </p>
               </div>
+              <div class="wip-placeholder" role="status" aria-live="polite">
+                <div class="wip-icon" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+                  </svg>
+                </div>
+                <span class="wip-tag">En cours de réalisation</span>
+                <h3 class="wip-title">Graphique en cours de réalisation</h3>
+                <p class="wip-desc">
+                  Ce graphique est en cours de réalisation et n'est pas affiché pour le moment.
+                </p>
+              </div>
             </div>
 
             <div id="frameYear" class="plot-frame" aria-label="Graphique du couloir annuel (30 ans)">
@@ -1095,6 +1167,18 @@
                 <h3 class="restricted-title">Couloir annuel masqué</h3>
                 <p class="restricted-desc">
                   Les séries historiques annuelles et les projections de productible associées à cette centrale sont réservées aux exploitants habilités.
+                </p>
+              </div>
+              <div class="wip-placeholder" role="status" aria-live="polite">
+                <div class="wip-icon" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+                  </svg>
+                </div>
+                <span class="wip-tag">En cours de réalisation</span>
+                <h3 class="wip-title">Graphique en cours de réalisation</h3>
+                <p class="wip-desc">
+                  Ce graphique est en cours de réalisation et n'est pas affiché pour le moment.
                 </p>
               </div>
             </div>
@@ -1502,7 +1586,7 @@
       site_7_pvcentral2016: {
         meta: {
           id: "site_7_pvcentral2016",
-          site: "PVcentral2016 — Maurice",
+          site: "PVCentral 2016 — Maurice",
           badge: "2016–2026",
           restricted_access: false,
           lat: -20.233,
@@ -1603,7 +1687,7 @@
         meta: { id: "site_6_briancon", site: "Site 6 — Briançon, France", badge: "Accès restreint", restricted_access: true, region: "Hautes-Alpes, France", kwp: 7.2, tilt: 30.0, azimuth: 180.0, start_op_year: 2018, current_year: 2026, forecast_years: FORECAST_HORIZON_YEARS, init_age: 7, init_rate: 0.005 }
       },
       site_8_pvcentral2026: {
-        meta: { id: "site_8_pvcentral2026", site: "PVcentral2026 — Maurice", badge: "Accès restreint", restricted_access: true, region: "Île Maurice", kwp: 48.4, tilt: 15.0, azimuth: 0.0, start_op_year: 2026, current_year: 2026, forecast_years: FORECAST_HORIZON_YEARS, init_age: 1, init_rate: 0.005 }
+        meta: { id: "site_8_pvcentral2026", site: "PVCentral 2026 — Maurice", badge: "En cours de réalisation", restricted_access: true, region: "Île Maurice", kwp: 48.4, tilt: 15.0, azimuth: 0.0, start_op_year: 2026, current_year: 2026, forecast_years: FORECAST_HORIZON_YEARS, init_age: 1, init_rate: 0.005 }
       }
     };
 
@@ -1662,9 +1746,12 @@
       selectEl.innerHTML = entries.map(([key, siteObj]) => {
         const m = siteObj.meta || {};
         const kwpStr = typeof m.kwp === "number" ? `${fmtNum(m.kwp, 2)} kWc` : "";
-        const detail = m.restricted_access
-          ? `accès restreint${kwpStr ? " • " + kwpStr : ""}`
-          : `${kwpStr}${m.start_op_year && m.current_year ? " • " + m.start_op_year + "–" + m.current_year : ""}`;
+        const isWipOption = m.id === "site_8_pvcentral2026" || m.id === "site_7_pvcentral2016";
+        const detail = isWipOption
+          ? `en cours de réalisation${kwpStr ? " • " + kwpStr : ""}`
+          : (m.restricted_access
+            ? `accès restreint${kwpStr ? " • " + kwpStr : ""}`
+            : `${kwpStr}${m.start_op_year && m.current_year ? " • " + m.start_op_year + "–" + m.current_year : ""}`);
         return `<option value="${key}">${m.site || key}${detail ? " (" + detail + ")" : ""}</option>`;
       }).join("");
       if (!SITES[state.siteId] && entries.length > 0) {
@@ -2022,18 +2109,28 @@
       document.getElementById("forecastTbody").innerHTML = rows;
     }
 
+    function isWipSite(D) {
+      if (!D || !D.meta) return false;
+      const id = String(D.meta.id || "").toLowerCase();
+      const label = String(D.meta.site || "").toLowerCase().replace(/\s+/g, " ");
+      return id === "site_7_pvcentral2016" || id === "site_8_pvcentral2026" || label.includes("pvcentral2016") || label.includes("pvcentral 2026");
+    }
+
     function updateCharts() {
       const D = getD();
       const isRestricted = Boolean(D.meta.restricted_access);
+      const isWip = isWipSite(D);
       const frameMonth = document.getElementById("frameMonth");
       const frameYear = document.getElementById("frameYear");
       const chartMonthEl = document.getElementById("chartMonth");
       const chartYearEl = document.getElementById("chartYear");
 
-      frameMonth.classList.toggle("is-restricted", isRestricted);
-      frameYear.classList.toggle("is-restricted", isRestricted);
+      frameMonth.classList.toggle("is-restricted", isRestricted && !isWip);
+      frameYear.classList.toggle("is-restricted", isRestricted && !isWip);
+      frameMonth.classList.toggle("is-wip", isWip);
+      frameYear.classList.toggle("is-wip", isWip);
 
-      if (isRestricted) {
+      if (isRestricted && !isWip) {
         if (window.Plotly) {
           Plotly.purge(chartMonthEl);
           Plotly.purge(chartYearEl);
@@ -2047,6 +2144,15 @@
         renderTable();
         renderKPIs();
         return;
+      }
+
+      if (isWip) {
+        if (window.Plotly) {
+          Plotly.purge(chartMonthEl);
+          Plotly.purge(chartYearEl);
+        }
+        chartMonthEl.innerHTML = "";
+        chartYearEl.innerHTML = "";
       }
 
       const st = computeSiteStats(D);
@@ -2126,7 +2232,7 @@
       renderTable();
       renderKPIs();
 
-      if (window.Plotly && typeof Plotly.react === "function") {
+      if (!isWip && window.Plotly && typeof Plotly.react === "function") {
         try {
           Plotly.react("chartMonth", monthTraces, {
             title: { text: state.allYears ? `Profil Mensuel — Toutes années (an ${state.age})` : `Profil Mensuel — Année ${state.year} (an ${state.age})`, y: 0.96, yanchor: "top" },
@@ -2202,7 +2308,10 @@
       btnAll.classList.toggle("active", state.allYears);
       if (siteSelect.value !== state.siteId) siteSelect.value = state.siteId;
 
-      if (isRestricted) {
+      if (isWipSite(D)) {
+        siteModeBadge.textContent = "En cours de réalisation";
+        siteModeBadge.className = "site-mode-badge is-restricted";
+      } else if (isRestricted) {
         siteModeBadge.textContent = "Accès restreint • Confidentialité";
         siteModeBadge.className = "site-mode-badge is-restricted";
       } else {
